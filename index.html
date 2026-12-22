@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>실시간 로드 피팅</title>
+<meta name="claude:search" content="Cervélo S5, R5, Soloist로 자전거 피팅을 해보는 실시간 시뮬레이터. 키, 인심, 윙스팬과 사이즈를 고르고 크랭크, 스템, 스페이서, 안장을 조절하면 페달링하는 라이더의 자세와 관절 각도가 바로 바뀌고 공격성 피드백이 나온다. Real-time road bike fit calculator with an animated rider.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@1,125,900&family=Barlow+Condensed:ital,wght@1,800&family=Gothic+A1:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141516);--ink:light-dark(#17181a,#f1f1ee);--mute:light-dark(#5c5f63,#a9acaf);--line:light-dark(#d9dadb,#3a3c3f);--soft:light-dark(#f1f1ef,#232527);--ok:light-dark(#17181a,#f1f1ee);--bad:light-dark(#c2321c,#ff8064);--field:#d3e75b;--fink:#17181a;--acc:#0f6fa8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+[data-bike=S5]{--field:#d3e75b;--fink:#17181a;--acc:light-dark(#566400,#d3e75b)}
+[data-bike=R5]{--field:#e2bd7c;--fink:#17181a;--acc:light-dark(#80520c,#e2bd7c)}
+[data-bike=Soloist]{--field:#1b7389;--fink:#fff;--acc:light-dark(#17687d,#74cbe0)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Gothic A1","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}
+h1,h2,p{margin:0}
+h2{font-size:20px;font-weight:800;line-height:1.25}
+button,input,select{font:inherit;color:inherit}
+button{min-height:44px;border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:0 14px;cursor:pointer;font-weight:600}
+button:hover{border-color:var(--ink)}
+button:disabled{opacity:.35;cursor:default}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.go{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+small,.n{font-size:14px;color:var(--mute)}
+canvas{display:block;width:100%}
+
+/* 시작 화면 */
+#setup .bikes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+#setup .bikes button{border:0;border-radius:0;padding:clamp(12px,2vw,28px);min-height:0;background:var(--field);color:var(--fink);text-align:left;position:relative;border-bottom:8px solid transparent}
+#setup .bikes button[aria-pressed=true]{border-bottom-color:var(--ink)}
+#setup .bikes b{font:italic 800 clamp(34px,8vw,104px)/.9 "Barlow Condensed",Impact,sans-serif;display:block}
+#setup .bikes canvas{height:clamp(90px,27vw,360px)}
+#setup .bikes span{font-size:14px;font-weight:600;display:block}
+#form{max-width:1240px;margin:auto;padding:clamp(24px,3vw,44px) max(16px,3vw) 48px;display:grid;gap:28px}
+#form h1{font-size:clamp(32px,4vw,46px);line-height:1.08;font-weight:800}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.sizes button{min-width:60px;font-size:18px}
+.body{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.body label{font-weight:600;display:block}
+.body input{display:block;width:100%;height:52px;border:1px solid var(--mute);border-radius:6px;background:var(--bg);padding:0 14px;font-size:20px;margin:6px 0 4px}
+.body input::placeholder{color:var(--mute);opacity:1}
+.err{color:var(--bad)!important;font-weight:600}
+
+#hero{background:#111213;color:#fff;text-align:center;padding:clamp(26px,4vw,52px) 16px clamp(22px,3vw,38px)}
+#logo{font:italic 900 clamp(46px,9vw,112px)/1 Archivo,"Arial Black",sans-serif;font-stretch:125%;letter-spacing:-.055em}
+#hero h1{font-size:clamp(24px,3.2vw,40px);line-height:1.2;font-weight:800;margin-top:clamp(12px,1.6vw,20px)}
+#hero p{color:#b9bcbe;margin-top:6px}
+#setup .bikes{display:flex}
+#setup .bikes button{flex:1 1 0;overflow:hidden;border:0;transition:flex-grow .35s ease}
+#setup .bikes button[aria-pressed=true]{flex-grow:1.9}
+#setup .bikes button:focus-visible{outline-offset:-6px;outline-color:var(--fink)}
+#setup .bikes canvas{height:clamp(130px,30vw,400px);transition:opacity .3s}
+#setup .bikes button[aria-pressed=false] canvas{opacity:.72}
+#setup .bikes b{font-size:clamp(27px,7vw,88px)}
+#form{text-align:center;max-width:920px}#form .chips{justify-content:center}
+#form .body label{text-align:left}#form .body input{text-align:center;font-weight:800;font-size:24px;border:0;border-bottom:3px solid var(--ink);border-radius:6px 6px 0 0;background:var(--soft);height:60px}
+#start{min-width:min(100%,320px)}
+@media(max-width:600px){#form .body{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}#form .body label{font-size:15px}#form .body input{padding:0 4px}#setup .bikes button{padding:12px 9px}#setup .bikes span{font-size:13px}#cont{width:100%;margin-top:8px}#form .sizes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}#form .sizes button{min-width:0;padding:0}}
+
+/* 피팅 화면 */
+#fit{display:grid;grid-template-columns:minmax(0,1fr) minmax(380px,430px)}
+#stage{background:var(--field);color:var(--fink);position:sticky;top:0;height:100vh;height:100dvh;display:flex;flex-direction:column;z-index:2}
+#talk{padding:18px 22px 6px;display:grid;gap:8px}
+#quote{font-size:clamp(20px,2.5vw,34px);line-height:1.2;font-weight:800;min-height:2.4em;display:flex;align-items:end}
+#meter{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;font-weight:600;font-size:15px}
+#meter i{height:10px;border-radius:5px;background:color-mix(in srgb,var(--fink) 20%,transparent);position:relative;overflow:hidden}
+#meter i b{position:absolute;inset:0 auto 0 0;background:var(--fink);transition:width .25s}
+#cv{flex:1;min-height:0}
+#play{display:flex;flex-wrap:wrap;gap:8px;padding:8px 22px 14px;align-items:center}
+#play button{background:transparent;color:var(--fink);border-color:color-mix(in srgb,var(--fink) 45%,transparent)}
+#play button[aria-pressed=true]{background:var(--fink);color:var(--field)}
+#play label{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600}
+#play input{accent-color:var(--fink);width:90px;height:44px}
+#panel{padding:18px 22px 48px;display:grid;gap:26px;align-content:start}
+.top{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.top button{grid-column:span 2;padding:0}
+.top select{grid-column:span 3;height:44px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:0 8px;font-weight:600}
+.ctl{border-top:1px solid var(--line);padding:12px 0}
+.ctl header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-weight:600}
+.ctl output{font-size:24px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.step{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center}
+.step button{min-width:58px;padding:0 8px}
+.step input{width:100%;height:44px;accent-color:var(--acc);margin:0}
+.crank{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin-top:6px}
+.crank button{padding:0;font-size:15px}
+.sp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.sp div{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;text-align:center;font-weight:600;font-size:15px}
+.sp button{padding:0;font-size:20px}
+#delta{background:var(--soft);padding:12px 14px;border-radius:6px;min-height:72px;font-size:15px}
+.row{border-top:1px solid var(--line);padding:10px 0}
+.row p{display:flex;justify-content:space-between;gap:10px;font-weight:600;align-items:baseline}
+.row p b{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.row p b small{font-weight:600}
+.row.bad p b,.row.bad .s{color:var(--bad)}
+.bar{height:8px;background:var(--soft);border-radius:4px;position:relative;margin:7px 0 5px}
+.bar u{position:absolute;inset:0 auto;background:color-mix(in srgb,var(--acc) 45%,transparent);border-radius:4px}
+.bar s{position:absolute;top:-4px;width:4px;height:16px;margin-left:-2px;background:var(--ink);border-radius:2px}
+.bad .bar s{background:var(--bad)}
+.tip{border-top:1px solid var(--line);padding:12px 0;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}
+.tip button{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:10px 0 0}
+dt{font-size:14px;color:var(--mute)}dd{margin:0;font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+details p{margin-bottom:10px;font-size:15px}
+a{color:var(--acc)}
+@media(max-width:879px){
+#fit{display:block}
+#stage{height:min(60dvh,112vw);min-height:370px}
+#talk{padding:10px 16px 0;gap:4px}#quote{font-size:19px;min-height:2.4em}#meter{font-size:14px}
+#play{padding:4px 16px 8px;gap:6px;flex-wrap:nowrap;overflow-x:auto}#play button{padding:0 11px;font-size:14px;flex:none}#play label{flex:none}
+#panel{padding:16px 16px 40px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body data-bike="S5">
+
+<main id="setup">
+  <header id="hero"><div id="logo" role="img" aria-label="Cervélo">cervélo</div><h1>당신도 곧 서벨로 오우너</h1><p>마음에 드는 자전거를 고르세요</p></header>
+  <div class="bikes" id="bikes"></div>
+  <form id="form" novalidate>
+    <div><h2>내 몸 치수</h2><p>모르는 칸은 비워두면 평균 비율로 채웁니다.</p></div>
+    <div class="body">
+      <label for="h">키 (cm)<input id="h" type="number" inputmode="decimal" min="140" max="205" step="0.1"><small id="hN"></small></label>
+      <label for="i">인심 (cm)<input id="i" type="number" inputmode="decimal" min="60" max="100" step="0.1"><small id="iN"></small></label>
+      <label for="w">윙스팬 (cm)<input id="w" type="number" inputmode="decimal" min="135" max="215" step="0.1"><small id="wN"></small></label>
+    </div>
+    <div><h2 style="margin-bottom:10px">프레임 사이즈</h2><div class="chips sizes" id="sizes"></div><small id="sizeN" style="display:block;margin-top:8px"></small></div>
+    <div><button class="go" id="start" style="min-height:56px;padding:0 34px;font-size:18px">피팅 시작</button> <button id="cont" type="button" hidden style="min-height:56px;padding:0 24px;font-size:18px">하던 피팅 계속하기</button></div><small>Cervélo와 무관한 비공식 팬 제작 도구입니다.</small>
+  </form>
+</main>
+
+<main id="fit" hidden>
+  <section id="stage" aria-label="라이더와 자전거">
+    <div id="talk"><p id="quote" aria-live="polite"></p>
+      <div id="meter"><span>공격성</span><i><b id="mb"></b></i><span id="mv"></span></div></div>
+    <canvas id="cv" role="img" aria-label="현재 피팅으로 페달링하는 라이더 옆모습"></canvas>
+    <div id="play">
+      <button id="pp" type="button">정지</button>
+      <button id="p3" type="button">3시</button>
+      <button id="p6" type="button">하사점</button>
+      <button id="ang" type="button" aria-pressed="true">각도</button>
+      <label for="rpm">케이던스 <input id="rpm" type="range" min="30" max="120" step="5"><span id="rpmN"></span></label>
+    </div>
+  </section>
+  <section id="panel">
+    <div class="top">
+      <select id="mSel" aria-label="모델"></select><select id="sSel" aria-label="사이즈"></select>
+      <button id="edit" type="button">처음 화면</button><button id="undo" type="button">되돌리기</button><button id="reset" type="button">초기화</button>
+    </div>
+    <div>
+      <div class="chips" id="grip" style="margin-bottom:14px"></div>
+      <div class="ctl"><header><span>크랭크 길이</span><output id="crankO"></output></header><div class="crank" id="crank"></div></div>
+      <div class="ctl"><header><span>스템 길이</span><output id="stemO"></output></header><div class="step"><button type="button" data-k="stem" data-d="-10">−10</button><input id="stem" aria-label="스템 길이" type="range" min="70" max="140" step="10"><button type="button" data-k="stem" data-d="10">+10</button></div></div>
+      <div class="ctl"><header><span>스페이서 높이</span><output id="spO"></output></header><div class="sp">
+        <div><button type="button" data-k="s5" data-d="-1" aria-label="5mm 스페이서 빼기">−</button><span id="s5O"></span><button type="button" data-k="s5" data-d="1" aria-label="5mm 스페이서 넣기">+</button></div>
+        <div><button type="button" data-k="s2" data-d="-1" aria-label="2mm 스페이서 빼기">−</button><span id="s2O"></span><button type="button" data-k="s2" data-d="1" aria-label="2mm 스페이서 넣기">+</button></div></div></div>
+      <div class="ctl"><header><span>안장 앞뒤</span><output id="foreO"></output></header><div class="step"><button type="button" data-k="fore" data-d="-5">뒤 5</button><input id="fore" aria-label="안장 앞뒤 위치" type="range" min="-40" max="40" step="5"><button type="button" data-k="fore" data-d="5">앞 5</button></div></div>
+      <div class="ctl"><header><span>싯포스트 노출 <small>탑튜브에서 안장까지</small></span><output id="postO"></output></header><div class="step"><button type="button" data-k="post" data-d="-2">−2</button><input id="post" aria-label="싯포스트 노출 길이" type="range" min="60" max="340" step="2"><button type="button" data-k="post" data-d="2">+2</button></div></div>
+      <p id="delta" aria-live="polite"></p>
+    </div>
+    <div><h2 style="margin-bottom:8px">추천 조정</h2><div id="tips"></div></div>
+    <div><header style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px"><h2>관절 각도</h2><button id="base" type="button">지금 자세를 기준으로</button></header><div id="rows"></div>
+      <dl id="nums"></dl></div>
+    <details><summary>계산 기준과 한계</summary>
+      <p>프레임 수치는 Cervélo 공식 지오메트리 표(<a href="https://www.cervelo.com/collections/s5">S5</a>, <a href="https://www.cervelo.com/collections/r5">R5</a>, <a href="https://www.cervelo.com/collections/soloist">Soloist</a>, 2026년 12월 확인)입니다. 프레임 형태는 공식 측면 사진을 보고 그렸습니다.</p>
+      <p>스템 각도(S5 −3°, 나머지 −6°), 핸들바 리치 80mm, S5 싯포스트 기울기는 추정값입니다. 스템 70~140mm는 시뮬레이션 범위라 일체형 콕핏에 실제로 없는 길이도 있습니다. 스페이서는 S5 공식 한도인 30mm를 세 모델에 똑같이 적용했습니다.</p>
+      <p>빈 치수는 인심 = 키의 46.5%, 윙스팬 = 키로 채웁니다. 안장 높이는 인심 × 0.883에서 출발하고, 그 높이에서 무릎이 147°보다 더 펴지면 그만큼 낮춥니다. 관절 각도는 평균 신체 비율로 만든 2D 모델 값이며 유연성, 클릿, 안장 모양은 반영하지 않습니다.</p>
+      <p>Cervélo와 무관한 비공식 도구입니다. 통증이 있거나 실제로 세팅을 바꿀 때는 피터와 확인하세요.</p>
+    </details>
+  </section>
+</main>
+
+<script>
+{
+const $=i=>document.getElementById(i), R=Math.PI/180, {sin,cos,atan2,hypot,sqrt,acos,min,max,round,abs,PI}=Math;
+const SZ=[48,51,54,56,58,61];
+// Cervélo 공식 지오메트리 (mm, 도)
+const G={
+S5:{reach:[367,376,384,392,401,409],stack:[496,519,542,565,588,608],drop:[74.5,74.5,72,72,69.5,69.5],cs:405,sta:[73,73,73,73,73,73],hta:[71,72,73,73.5,73.5,73.5],fc:[579,580,581,588,604,617],ht:[64,82,104,125,152,173],st:[438,459,480,502,523,542],sh:[580,630,680,730,780,800],stemA:-3,
+ desc:'에어로',field:'#d3e75b',ground:'#bdd23f',ghost:'#c6db49',fr:'#1b1c1e',sh_:'#0a0b0c',hi:'#5d6165',logo:'#d4f04c',tire:'#d9ab62',rim:62,jersey:'#fbfbf6',jsh:'#d5d9d0',tw:32,dw:68,sw:50,hb:76,hf:60,post:46,joint:.70,stay:19,fork:78},
+R5:{reach:[368.7,376.5,383.3,391.1,400.3,408.3],stack:[496.1,520.2,544.6,567.5,590.7,610.7],drop:[76.5,76.5,74,74,71.5,71.5],cs:410,sta:[74.5,74,73.5,73,73,73],hta:[71,72,73,73,73,73],fc:[579.1,579.9,579.5,594.2,610.8,624.8],ht:[89.6,109.3,132,156,182.8,203.7],st:[425,456,480.3,503,524.5,543.3],stemA:-6,
+ desc:'경량 클라이밍',field:'#e2bd7c',ground:'#d0a65f',ghost:'#d8b06b',fr:'#8d9296',sh_:'#64696d',hi:'#c9cdd0',logo:'#17181a',tire:'#c99442',rim:40,jersey:'#c9452f',jsh:'#9e3121',tw:21,dw:54,sw:34,hb:22,hf:20,post:28,joint:.93,stay:12,fork:46},
+Soloist:{reach:[369,377,383,391,400,408],stack:[496,520,545,568,591,611],drop:[76.5,76.5,74,74,71.5,71.5],cs:410,sta:[75,74,74,73,73,73],hta:[71,72,73,73,73,73],fc:[579.1,579.9,579.5,594.2,610.8,624.8],ht:[89.6,109.3,132,156,182.8,203.7],st:[432.2,481.7,507,530.4,553,571.6],stemA:-6,
+ desc:'올라운드 레이스',field:'#1b7389',ground:'#145f72',ghost:'#257f95',fr:'#e6f0ea',sh_:'#b4c9c1',hi:'#ffffff',logo:'#2a8fac',tire:'#17181a',rim:44,jersey:'#ff8258',jsh:'#d95f38',tw:28,dw:62,sw:44,hb:34,hf:28,post:34,joint:.74,stay:16,fork:50}};
+const GRIP={hood:['후드',160],aero:['에어로 후드',108],drop:['드롭',152]};
+const DEF={model:'S5',size:null,h:null,i:null,w:null,crank:170,stem:100,s5:2,s2:0,fore:0,post:220,grip:'hood',rpm:80,on:false,base:null};
+let st={...DEF},hist=[],phase=.6,playing=!matchMedia('(prefers-reduced-motion:reduce)').matches,showA=true,wheel=0,say=0,note='';
+
+/* ---------- 치수 ---------- */
+const bodyOf=s=>{const a=[];if(s.i)a.push(s.i/.465);if(s.w)a.push(s.w);const h=s.h||(a.length?a.reduce((x,y)=>x+y)/a.length:170);return{h:h*10,i:(s.i||h*.465)*10,w:(s.w||h)*10}};
+const recSize=h=>h<1620?48:h<1700?51:h<1780?54:h<1850?56:h<1910?58:61;
+const geo=(m,size)=>{const g=G[m],k=SZ.indexOf(size),o={...g};for(const p in g)if(Array.isArray(g[p]))o[p]=g[p][k];return o};
+// 안장 중심축: S5는 공식 '시트각 기준 안장높이'를 지나는 더 선 포스트
+const seatAxis=g=>{const a=g.sta*R;if(!g.sh)return{c:[-g.st*cos(a),g.st*sin(a)],d:[-cos(a),sin(a)]};
+ const b=79*R,y=g.st*sin(a),p=[-g.sh*cos(a),g.sh*sin(a)];return{c:[p[0]+(p[1]-y)/Math.tan(b),y],d:[-cos(b),sin(b)]}};
+const postFor=(s,target)=>{const g=geo(s.model,s.size),x=seatAxis(g);let best=60,e=1e9;for(let p=60;p<=340;p+=2){const q=hypot(x.c[0]+x.d[0]*p,x.c[1]+x.d[1]*p);if(abs(q-target)<e){e=abs(q-target);best=p}}return best};
+const saddleH=s=>{const x=seatAxis(geo(s.model,s.size));return hypot(x.c[0]+x.d[0]*s.post,x.c[1]+x.d[1]*s.post)};
+const defaults=s=>{const b=bodyOf(s);Object.assign(s,{crank:b.h<1620?160:b.h<1700?165:b.h<1800?170:172.5,stem:{48:80,51:90,54:100,56:110,58:110,61:120}[s.size],s5:2,s2:0,fore:0,grip:'hood',base:null});s.post=postFor(s,b.i*.883);while(s.post>60&&measure(s).knee>147)s.post-=2;return s};
+
+/* ---------- 자세 계산 (BB 원점, x 앞, y 위) ---------- */
+const third=(a,b,la,lb,side)=>{const dx=b[0]-a[0],dy=b[1]-a[1],d=max(1,min(hypot(dx,dy),la+lb-.5)),D=hypot(dx,dy)||1,t=(la*la-lb*lb+d*d)/(2*d),h=sqrt(max(0,la*la-t*t));return[a[0]+dx/D*t-side*dy/D*h,a[1]+dy/D*t+side*dx/D*h]};
+const angle=(a,b,c)=>{const u=[a[0]-b[0],a[1]-b[1]],v=[c[0]-b[0],c[1]-b[1]];return acos(max(-1,min(1,(u[0]*v[0]+u[1]*v[1])/(hypot(...u)*hypot(...v)))))/R};
+const setupOf=s=>{const g=geo(s.model,s.size),b=bodyOf(s),H=b.h,ax=seatAxis(g),sp=s.s5*5+s.s2*2;
+ const u=[cos(g.hta*R),-sin(g.hta*R)],T=[g.reach,g.stack];
+ const sad=[ax.c[0]+ax.d[0]*s.post+s.fore,ax.c[1]+ax.d[1]*s.post];
+ const up=25+sp,Q=[T[0]-u[0]*up,T[1]-u[1]*up],sa=(90-g.hta+g.stemA)*R,B=[Q[0]+cos(sa)*s.stem,Q[1]+sin(sa)*s.stem];
+ const hand=s.grip==='drop'?[B[0]+84,B[1]-78]:[B[0]+98,B[1]+34];
+ const TR=b.i+.055*H,leg=TR-.037*H,fem=leg*.497,tib=leg*.503,trunk=.818*H-TR,ua=.186*b.w,fa=.191*b.w,foot=.093*H;
+ const hip=[sad[0]-8,sad[1]+.055*H-30],e=GRIP[s.grip][1]*R,arm=sqrt(ua*ua+fa*fa-2*ua*fa*cos(e));
+ const shd=third(hip,hand,trunk,arm,1),elb=third(shd,hand,ua,fa,-1);
+ return{g,H,ax,sp,u,T,Q,B,sad,hand,hip,shd,elb,fem,tib,trunk,foot,crank:s.crank}};
+const legAt=(p,ph)=>{const ped=[p.crank*sin(ph),p.crank*cos(ph)];let t=18-8*sin(ph),ank;
+ for(;t<60;t+=1){const a=(36+t)*R;ank=[ped[0]-cos(a)*p.foot,ped[1]+sin(a)*p.foot];if(hypot(ank[0]-p.hip[0],ank[1]-p.hip[1])<p.fem+p.tib-1)break}
+ return{ped,ank,tilt:t,knee:third(p.hip,ank,p.fem,p.tib,1)}};
+const live=(p,l)=>({knee:angle(p.hip,l.knee,l.ank),hip:angle(p.shd,p.hip,l.knee),ankle:angle(l.knee,l.ank,l.ped)-36});
+const trunkA=p=>atan2(p.shd[1]-p.hip[1],p.shd[0]-p.hip[0])/R;
+const measure=s=>{const p=setupOf(s);let kM=0,km=999,hm=999,aB=0;for(let k=0;k<90;k++){const l=legAt(p,k*4*R),a=live(p,l);if(a.knee>kM){kM=a.knee;aB=a.ankle}km=min(km,a.knee);hm=min(hm,a.hip)}
+ const l3=legAt(p,PI/2),m={knee:kM,kneeTop:km,hip:hm,trunk:trunkA(p),shoulder:angle(p.hip,p.shd,p.elb),elbow:angle(p.shd,p.elb,p.hand),ankle:aB,kops:l3.knee[0]+20-l3.ped[0],drop:p.sad[1]-p.B[1],reach:p.hand[0]-p.sad[0],sh:hypot(...p.sad)};
+ const c=v=>max(0,min(1,v));m.agg=round(100*(.62*c((56-m.trunk)/38)+.2*c((m.drop+20)/150)+.18*c((78-m.hip)/36)));return m};
+
+/* ---------- 판정과 멘트 ---------- */
+const LV=[[18,'산책',['바구니만 달면 완벽해요. 한강 가시죠?','허리가 이렇게 꼿꼿하면 풍경은 다 보이겠네요.','이 정도면 자전거가 아니라 소파예요.']],
+[34,'편안',['그란폰도 완주하고도 웃을 수 있는 자세예요.','편안하네요. 카페까지 80km도 거뜬합니다.','목도 허리도 불만 없는 세팅이에요.']],
+[50,'스포츠',['균형 좋습니다. 팩 라이딩 모범생이네요.','빠르고 오래 가는 자세, 딱 그 사이예요.','동호회 선두가 슬슬 뒤를 돌아봅니다.']],
+[62,'레이스',['오, 오늘 KOM 하나 가져가시겠는데요?','본격적이네요. 코어 운동은 하고 계시죠?','바람이 라이더님을 못 알아보고 지나갑니다.']],
+[70,'공격적',['선수세요? 등번호 어디 두셨어요?','선수세요? 앞바퀴랑 눈 마주치겠어요.','선수세요? 멋있긴 한데 30분 뒤 목이 말을 걸 거예요.']],
+[101,'선수',['선수세요? 팀카는 어디쯤 오고 있나요?','선수세요? 아니면 허리를 집에 두고 오셨나요?','선수세요? 핸들바에 턱 닿겠어요. 스페이서도 자전거 부품입니다.']]];
+const quote=m=>{if(m.knee>157)return'안장 위에서 발레 하세요? 까치발이에요.';if(m.knee<125)return'무릎이 귀에 닿겠어요. 안장 좀 뽑아주세요.';if(m.shoulder>112)return'핸들바가 옆 동네에 있네요. 팔이 고생이에요.';const l=LV.find(l=>m.agg<l[0]);return l[2][say%3]};
+const RG={ // [이름, 표시최소, 표시최대, 권장최소, 권장최대, 낮을 때, 높을 때]
+knee:['무릎 최대 폄',120,175,138,150,'덜 펴짐, 안장이 낮아요','너무 펴짐, 안장이 높아요'],
+kneeTop:['무릎 최대 굽힘',50,95,62,90,'많이 접혀요','여유로워요'],
+hip:['고관절 최소',30,100,50,80,'골반이 막혀요','많이 열려 있어요'],
+trunk:['상체 기울기',10,75,34,52,'매우 낮은 상체','꽤 서 있는 상체'],
+shoulder:['어깨',50,125,72,98,'핸들이 가까워요','핸들이 멀어요'],
+elbow:['팔꿈치',90,180,145,168,'많이 굽힌 에어로 자세','팔이 잠겼어요'],
+ankle:['발목 (다리 폈을 때)',65,135,85,115,'뒤꿈치가 처져요','까치발이에요'],
+kops:['무릎과 페달축 (3시)',-70,70,-20,20,'무릎이 페달 뒤에 있어요','무릎이 페달 앞에 있어요']};
+const spTot=s=>s.s5*5+s.s2*2;
+const LIM={crank:[160,172.5],stem:[70,140],s5:[0,6],s2:[0,15],fore:[-40,40],post:[60,340]};
+const legal=s=>Object.keys(LIM).every(k=>s[k]>=LIM[k][0]&&s[k]<=LIM[k][1])&&spTot(s)<=30;
+const search=(k,d,ok)=>{const t={...st};for(let n=1;n<60;n++){t[k]+=d;if(!legal(t))return n>1?{[k]:t[k]-d}:null;if(ok(measure(t)))return{[k]:t[k]}}return null};
+const tipsOf=m=>{const o=[];const add=(t,f,b)=>{if(f)o.push([t,f,b(f)])};
+ if(m.knee>150)add('무릎이 너무 펴져요. 골반이 흔들리고 오금이 당길 수 있어요.',search('post',-2,x=>x.knee<=146),f=>`안장 ${st.post-f.post}mm 내리기`);
+ if(m.knee<138)add('무릎이 덜 펴져 앞무릎에 부담이 쌓여요.',search('post',2,x=>x.knee>=143),f=>`안장 ${f.post-st.post}mm 올리기`);
+ if(m.kops>20)add('무릎이 페달축보다 많이 앞서 있어요.',search('fore',-5,x=>x.kops<=10),f=>`안장 ${st.fore-f.fore}mm 뒤로`);
+ if(m.kops<-20)add('무릎이 페달축보다 많이 뒤에 있어요.',search('fore',5,x=>x.kops>=-10),f=>`안장 ${f.fore-st.fore}mm 앞으로`);
+ if(m.shoulder>98)add('팔을 멀리 뻗고 있어요. 어깨와 목이 먼저 지칩니다.',search('stem',-10,x=>x.shoulder<=95),f=>`스템 ${f.stem}mm로`);
+ if(m.shoulder<72&&st.grip!=='aero')add('핸들이 가까워 상체가 답답해요.',search('stem',10,x=>x.shoulder>=75),f=>`스템 ${f.stem}mm로`);
+ if(m.hip<50)add('페달이 맨 위에 올 때 고관절이 많이 접혀요. 짧은 크랭크가 도움이 됩니다.',search('crank',-2.5,x=>x.hip>=53),f=>`크랭크 ${f.crank}mm로`);
+ if(m.agg>=66)add('상체가 많이 낮아요. 핸들을 조금 올리면 오래 버틸 수 있어요.',search('s5',1,x=>x.agg<60),f=>`5mm 스페이서 ${f.s5-st.s5}개 넣기`);
+ return o.slice(0,3)};
+
+/* ---------- 그리기 ---------- */
+const mk=(cv)=>{const x=cv.getContext('2d');return x};
+const add=(a,b,k=1)=>[a[0]+b[0]*k,a[1]+b[1]*k], mix=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
+const nrm=(a,b)=>{const d=hypot(b[0]-a[0],b[1]-a[1])||1;return[-(b[1]-a[1])/d,(b[0]-a[0])/d]};
+const cross=(a,b,c,d)=>{const r=[b[0]-a[0],b[1]-a[1]],s=[d[0]-c[0],d[1]-c[1]],k=((c[0]-a[0])*s[1]-(c[1]-a[1])*s[0])/(r[0]*s[1]-r[1]*s[0]);return add(a,r,k)};
+const poly=(c,pts)=>{const n=pts.length,s=mix(pts[n-1],pts[0],.5);c.moveTo(...s);for(let k=0;k<n;k++){const a=pts[k],b=pts[(k+1)%n],p=pts[(k+n-1)%n];c.arcTo(a[0],a[1],b[0],b[1],min(a[2]||0,.42*min(hypot(a[0]-b[0],a[1]-b[1]),hypot(a[0]-p[0],a[1]-p[1]))))}c.closePath()};
+const tube=(c,a,b,wa,wb,f)=>{const n=nrm(a,b);c.fillStyle=f;c.beginPath();c.moveTo(...add(a,n,wa/2));c.lineTo(...add(b,n,wb/2));c.lineTo(...add(b,n,-wb/2));c.lineTo(...add(a,n,-wa/2));c.fill();c.beginPath();c.arc(...a,wa/2,0,7);c.fill();c.beginPath();c.arc(...b,wb/2,0,7);c.fill()};
+const disc=(c,p,r,f)=>{c.fillStyle=f;c.beginPath();c.arc(...p,r,0,7);c.fill()};
+const ring=(c,p,r,w,f)=>{c.strokeStyle=f;c.lineWidth=w;c.beginPath();c.arc(...p,r,0,7);c.stroke()};
+const line=(c,pts,w,f,cap='round')=>{c.strokeStyle=f;c.lineWidth=w;c.lineCap=cap;c.lineJoin='round';c.beginPath();pts.forEach((p,k)=>k?c.lineTo(...p):c.moveTo(...p));c.stroke()};
+const smooth=(c,p,f)=>{const n=p.length;c.beginPath();for(let k=0;k<n;k++){const a=p[(k+n-1)%n],b=p[k],d=p[(k+1)%n],e=p[(k+2)%n];if(!k)c.moveTo(...b);c.bezierCurveTo(b[0]+(d[0]-a[0])/6,b[1]+(d[1]-a[1])/6,d[0]-(e[0]-b[0])/6,d[1]-(e[1]-b[1])/6,...d)}c.closePath();if(f){c.fillStyle=f;c.fill()}};
+const WR=340;
+const drawWheel=(c,o,g,rot,rear)=>{const dep=g.rim;ring(c,o,WR-14,28,g.tire==='#17181a'?'#111213':g.tire);ring(c,o,WR-4,9,'#111213');ring(c,o,WR-28-dep/2,dep,'#26282a');ring(c,o,WR-29,2.5,'#4a4d50');ring(c,o,WR-28-dep,2,'#0c0d0e');
+ c.strokeStyle='#2c2e30';c.lineWidth=2.6;c.beginPath();for(let k=0;k<20;k++){const a=rot+k*PI/10,b=a+(k%2?.5:-.5);c.moveTo(o[0]+16*cos(b),o[1]+16*sin(b));c.lineTo(o[0]+(WR-28-dep)*cos(a),o[1]+(WR-28-dep)*sin(a))}c.stroke();
+ ring(c,o,rear?62:74,rear?8:12,'#8c9092');disc(c,o,19,'#1b1c1d');disc(c,o,8,'#777b7e')};
+const drawFrame=(c,p)=>{const g=p.g,u=p.u,T=p.T,n=[-u[1],u[0]],hb=add(T,u,g.ht),FA=[sqrt(g.fc**2-g.drop**2),g.drop],RA=[-sqrt(g.cs**2-g.drop**2),g.drop],C=p.ax.c,sd=p.ax.d,sn=[sd[1],-sd[0]],isS=!!g.sh;
+ // 포크
+ const cr=add(hb,u,-14),mid=add(add(hb,u,170),n,2);c.fillStyle=g.fr;c.beginPath();let a=add(cr,n,g.fork*.55),b=add(cr,n,-g.fork*.5);c.moveTo(...a);c.quadraticCurveTo(...add(mid,n,g.fork*.42),FA[0]+13,FA[1]);c.arc(FA[0],FA[1],13,0,PI,true);c.quadraticCurveTo(...add(mid,n,-g.fork*.3),...b);c.fill();
+ c.fillStyle=g.sh_;c.beginPath();c.moveTo(...b);c.quadraticCurveTo(...add(mid,n,-g.fork*.3),FA[0]-13,FA[1]);c.quadraticCurveTo(...add(mid,n,-g.fork*.02),...add(cr,n,-g.fork*.2));c.fill();
+ const edge=(q,m,x)=>{c.strokeStyle=g.hi;c.lineWidth=4;c.lineCap='round';c.beginPath();c.moveTo(...add(q,n,x));c.quadraticCurveTo(...add(mid,n,m),FA[0]+x*10,FA[1]+16);c.stroke()};edge(add(cr,n,g.fork*.55),g.fork*.42-3,-3+4);edge(add(cr,n,-g.fork*.5),-g.fork*.3+3,-1);
+ // 스테이
+ const jy=C[1]*g.joint,J=isS?[RA[0]+sqrt(392**2-(jy-RA[1])**2),jy]:[C[0]-sd[0]*(C[1]-jy)/sd[1]-4,jy];
+ tube(c,RA,J,g.stay*.9,g.stay*1.35,g.fr);tube(c,RA,[-30,-4],18,isS?44:38,g.fr);line(c,[add(RA,[14,-8]),[-60,-22]],7,g.sh_);
+ // 메인 프레임: 외곽선 + 안쪽 삼각형
+ const dtE=add(hb,u,-g.dw*.42),dn=nrm([0,0],dtE),dU=[add([0,0],dn,g.dw/2),add(dtE,dn,g.dw/2)],dL=[add([0,0],dn,-g.dw/2),add(dtE,dn,-g.dw/2)];
+ const cb=add(C,sn,-g.sw/2),cf=add(C,sn,g.sw/2),tb=add(add(T,u,5),n,-g.hf*.7),tf=add(add(T,u,2),n,g.hf*.85);
+ const tlA=add(cf,[0,-g.tw-4]),tlB=add(tb,[0,-g.tw]),hA=add(T,n,-g.hb),hB=add(hb,n,-g.hb);
+ const arc=(r,d)=>[RA[0]+r*cos(d*R),RA[1]+r*sin(d*R)];
+ const out=[[...cb,5],[...add(cf,[0,-1]),5],[...tb,4],[...tf,10],[...add(hb,n,g.hf*.75),8],[...add(hb,n,-g.hf*.3),24],[...dL[0],30],[-34,-34,30]];
+ if(isS)out.push([...arc(370,2),60],[...arc(371,22),90],[...arc(374,45),40]);else out.push([-g.sw*.5-6,20,20]);
+ const X=cross(tlA,tlB,hA,hB),Y=cross(hA,hB,...dU),hole=[];
+ if(isS){hole.push([...cross(tlA,tlB,cf,add(cf,sd,-100)),26],[...arc(424,40),50],[...arc(420,20),70]);hole.push([...cross(arc(420,20),arc(412,4),...dU),14])}
+ else{const s0=add(C,sn,g.sw*.46),s1=[g.sw*.46,0];hole.push([...cross(tlA,tlB,s0,s1),g.tw],[...cross(s0,s1,...dU),14])}
+ if(X[1]>Y[1]+8)hole.push([...Y,34],[...X,26]);else hole.push([...cross(tlA,tlB,...dU),26]);
+ c.save();c.beginPath();poly(c,out);poly(c,hole);c.fillStyle=g.fr;c.fill('evenodd');c.clip('evenodd');
+ line(c,[add(dL[0],dn,5),add(dL[1],dn,5)],16,g.sh_,'butt');line(c,[add(cf,[0,-3]),add(tb,[0,-3])],5,g.hi,'butt');line(c,[add(dU[0],dn,-3),add(dU[1],dn,-3)],4,g.hi,'butt');if(!isS)line(c,[add(cb,sn,4),[-g.sw*.5,0]],9,g.sh_,'butt');c.restore();
+ // 다운튜브 로고
+ const L=hypot(...dtE);c.save();c.rotate(atan2(dtE[1],dtE[0]));c.scale(1,-1);c.fillStyle=g.logo;c.font=`italic 800 ${g.dw*1.05}px "Barlow Condensed",Impact,sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillText('cervélo',L*.56,-1,L*.62);c.restore();
+ disc(c,RA,11,'#2a2c2e');disc(c,FA,9,'#2a2c2e')};
+const drawTop=(c,p)=>{const g=p.g,{Q,B,T,u,sad,ax}=p,K='#1c1d1f',n=[-u[1],u[0]],isS=!!g.sh;
+ // 싯포스트와 안장
+ const pt=add(sad,[-p.fore,-46]);tube(c,add(ax.c,ax.d,-6),pt,g.post,g.post*.72,'#292b2d');line(c,[add(add(ax.c,ax.d,6),[g.post*.3,0]),add(pt,[g.post*.2,0])],4,'#55595c');
+ const S=(x,y)=>[sad[0]+x,sad[1]+y];line(c,[S(-85,-22),S(-45,-40),S(45,-40),S(95,-18)],6,'#6d7174');
+ c.fillStyle=K;c.beginPath();c.moveTo(...S(-128,8));c.bezierCurveTo(...S(-90,4),...S(-40,-3),...S(10,0));c.bezierCurveTo(...S(60,2),...S(110,2),...S(128,-6));c.bezierCurveTo(...S(134,-16),...S(110,-22),...S(80,-20));c.bezierCurveTo(...S(20,-22),...S(-30,-34),...S(-80,-24));c.bezierCurveTo(...S(-110,-18),...S(-134,-8),...S(-128,8));c.fill();
+ // 스페이서
+ let h=0;const seg=(t,f)=>{const a=add(T,u,-h),b=add(T,u,-(h+t-.8));c.fillStyle=f;c.beginPath();[add(a,n,-21),add(b,n,-21),add(b,n,21),add(a,n,21)].forEach((q,k)=>k?c.lineTo(...q):c.moveTo(...q));c.fill();h+=t};
+ seg(6,'#303234');for(let k=0;k<p.n5;k++)seg(5,k%2?'#8f9497':'#c8cccd');for(let k=0;k<p.n2;k++)seg(2,k%2?'#e07a35':'#f4a261');
+ // 스템
+ if(isS){const a=add(T,u,-h);c.fillStyle=K;c.beginPath();c.moveTo(...add(a,n,-24));c.quadraticCurveTo(...add(Q,[10,20]),...add(B,[-4,18]));c.lineTo(...add(B,[4,-15]));c.quadraticCurveTo(...add(Q,[50,-14]),...add(a,n,g.hf*.8));c.fill()}
+ else{const q=add(Q,u,1);tube(c,q,B,40,31,K);const a=add(Q,u,20),b=add(Q,u,-20);c.fillStyle=K;c.beginPath();[add(a,n,-21),add(b,n,-21),add(b,n,20),add(a,n,20)].forEach((q,k)=>k?c.lineTo(...q):c.moveTo(...q));c.fill()}
+ // 핸들바, 후드, 레버
+ const P=(x,y)=>[B[0]+x,B[1]+y];c.strokeStyle=K;c.lineWidth=31;c.lineCap='round';c.beginPath();c.moveTo(...B);c.lineTo(...P(48,3));c.bezierCurveTo(...P(104,2),...P(100,-62),...P(74,-94));c.bezierCurveTo(...P(52,-122),...P(24,-125),...P(-18,-125));c.stroke();
+ line(c,[P(126,28),P(133,-14),P(128,-62)],10,'#4b4e51');c.fillStyle='#2b2d2f';c.beginPath();c.moveTo(...P(52,17));c.bezierCurveTo(...P(80,18),...P(105,26),...P(122,52));c.bezierCurveTo(...P(136,62),...P(148,50),...P(143,30));c.bezierCurveTo(...P(140,4),...P(112,-14),...P(88,-20));c.fill()};
+const drawDrive=(c,p,ph)=>{const RA=[-sqrt(p.g.cs**2-p.g.drop**2),p.g.drop];for(const r of[50,40,30])ring(c,RA,r,5,r%20?'#6f7376':'#a3a7a9');
+ line(c,[add(RA,[8,-20]),add(RA,[22,-70]),add(RA,[2,-120])],14,'#26282a');disc(c,add(RA,[22,-70]),14,'#5d6164');disc(c,add(RA,[2,-120]),14,'#5d6164');
+ line(c,[add(RA,[0,42]),[0,103]],5,'#83878a');line(c,[add(RA,[2,-134]),[0,-103]],5,'#83878a');ring(c,[0,0],96,14,'#2a2c2e');ring(c,[0,0],103,4,'#8d9194');for(let k=0;k<4;k++){const a=-ph+k*PI/2+.6;line(c,[[0,0],[88*cos(a),88*sin(a)]],20,'#2f3133')}};
+const drawCrank=(c,e,f)=>{tube(c,[0,0],e,38,27,f);disc(c,[0,0],15,'#777b7e')};
+/* 라이더: 뼈대마다 로컬 좌표(x = 뼈 방향, +y = 앞/위쪽)로 그린다 */
+const sh=(h,f)=>{const v=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));return'rgb('+v.map(x=>round(f<=1?x*f:x+(255-x)*(f-1))).join()+')'};
+const bone=(c,a,b,k,f)=>{c.save();c.translate(...a);c.rotate(atan2(b[1]-a[1],b[0]-a[0]));c.scale(k,k);f(hypot(b[0]-a[0],b[1]-a[1])/k);c.restore()};
+const prof=(st,L)=>[...st.map(s=>[s[0]*L,s[1]]),...st.slice().reverse().map(s=>[s[0]*L,s[2]])];
+const grad=(c,x0,y0,x1,y1,st)=>{const g=c.createLinearGradient(x0,y0,x1,y1);st.forEach(([t,f])=>g.addColorStop(t,f));return g};
+const tone=(c,y0,y1,h,m=1)=>grad(c,0,y0,0,y1,[[0,sh(h,.5*m)],[.22,sh(h,.72*m)],[.52,sh(h,.95*m)],[.76,sh(h,m<1?1.05*m:1.2)],[1,sh(h,.82*m)]]);
+const curve=(c,p)=>{c.beginPath();c.moveTo(...p[0]);if(p.length===3)c.quadraticCurveTo(...p[1],...p[2]);else if(p.length===4)c.bezierCurveTo(...p[1],...p[2],...p[3]);else c.lineTo(...p[1])};
+// 겹친 선으로 만드는 부드러운 음영
+const soft=(c,p,w,a=.1,rgb='30,12,6')=>{c.lineCap='round';c.strokeStyle=`rgba(${rgb},${a*.42})`;for(const m of[1.5,1.25,1,.78,.56,.36,.18]){c.lineWidth=w*m;const e=min(.3,m*.2);c.beginPath();for(let j=0;j<=10;j++){const u=e+(1-2*e)*j/10,v=1-u,b=p.length===3?[v*v,2*u*v,u*u]:[v,u],x=b.reduce((s,q,i)=>s+q*p[i][0],0),y=b.reduce((s,q,i)=>s+q*p[i][1],0);j?c.lineTo(x,y):c.moveTo(x,y)}c.stroke()}};
+// 관절 이음새를 피부색으로 메우기
+const blend=(c,j,r,m)=>{const v=sh(SKIN,.93*m),z=v.replace("rgb","rgba").replace(")",""),g=c.createRadialGradient(...j,0,...j,r);g.addColorStop(0,z+",.95)");g.addColorStop(.55,z+",.75)");g.addColorStop(1,z+",0)");disc(c,j,r,g)};
+const inside=(c,pts,fill,f)=>{c.save();smooth(c,pts,fill);c.clip();f();c.restore()};
+const SKIN='#d99a76',LYCRA='#24272b',LT='255,235,215';
+const hem=(c,x,y0,y1,w,f)=>{c.strokeStyle=f;c.lineWidth=w;c.lineCap='butt';curve(c,[[x,y0],[x+9,(y0+y1)/2],[x,y1]]);c.stroke()};
+
+const THIGH=[[-.2,34,-44],[-.1,72,-84],[.06,86,-98],[.25,90,-90],[.45,84,-76],[.65,71,-63],[.82,57,-52],[.93,52,-46],[1.0,45,-44],[1.07,24,-26]];
+const SHIN=[[-.1,16,-24],[-.03,42,-43],[.05,45,-46],[.13,40,-54],[.24,38,-66],[.35,36,-68],[.48,32,-57],[.62,28,-42],[.78,26,-31],[.92,27,-29],[1.03,28,-32]];
+const drawLeg=(c,p,l,far)=>{const k=p.H/1750,m=far?.6:1,J=p.g.jersey;
+ // 종아리
+ bone(c,l.knee,l.ank,k,L=>inside(c,prof(SHIN,L),tone(c,-68,46,SKIN,m),()=>{
+  soft(c,[[.02*L,-22],[.22*L,-6],[.5*L,-30]],16,.09);soft(c,[[.34*L,-62],[.5*L,-34],[.66*L,-26]],14,.1);soft(c,[[.1*L,-44],[.27*L,-44],[.42*L,-46]],20,.09,LT);soft(c,[[.12*L,29],[.4*L,24],[.7*L,18]],8,.12,LT);
+  // 양말
+  const s=.6*L;c.fillStyle=tone(c,-46,32,'#f6f6f2',m);c.fillRect(s,-90,L,180);c.strokeStyle=`rgba(60,60,60,${far?.18:.13})`;c.lineWidth=1.6;for(let y=-38;y<34;y+=7){curve(c,[[s+14,y],[s+.2*L,y*.82],[L*1.04,y*.8]]);c.stroke()}
+  hem(c,s+5,-50,40,10,sh('#e2e3df',m));hem(c,s+24,-48,38,7,sh(p.g.fr,m));soft(c,[[s-3,-50],[s+3,0],[s-3,40]],9,.12);soft(c,[[.9*L,-30],[.95*L,0],[1.02*L,20]],10,.07)}));
+ // 허벅지
+ bone(c,p.hip,l.knee,k,L=>{inside(c,prof(THIGH,L),tone(c,-92,92,SKIN,m),()=>{
+   soft(c,[[.68*L,34],[.84*L,20],[.97*L,30]],15,.09);soft(c,[[.68*L,-18],[.85*L,-14],[.98*L,-24]],18,.1);soft(c,[[.72*L,50],[.82*L,46],[.92*L,38]],13,.14,LT);
+   soft(c,[[.93*L,6],[1.0*L,-10],[1.07*L,8]],10,.1);soft(c,[[.95*L,34],[1.01*L,38],[1.05*L,24]],14,.13,LT)});
+  // 빕숏
+  c.save();c.beginPath();c.rect(-L,-160,1.7*L,320);c.clip();inside(c,prof(THIGH.map(s=>[s[0],s[1]+4,s[2]-4]),L),tone(c,-98,96,LYCRA,far?.6:1),()=>{
+   soft(c,[[.02*L,58],[.3*L,66],[.62*L,52]],24,.055,'255,255,255');soft(c,[[-.05*L,-30],[.3*L,-34],[.68*L,-20]],3,.22,'255,255,255');
+   soft(c,[[.0*L,70],[.06*L,34],[.0*L,0]],12,.2,'0,0,0');soft(c,[[.12*L,84],[.15*L,50],[.09*L,22]],9,.18,'0,0,0');soft(c,[[.1*L,-90],[.2*L,-66],[.32*L,-62]],12,.2,'0,0,0');
+   hem(c,.665*L,-80,84,.05*L,far?sh(J,.6):tone(c,-70,72,J));hem(c,.632*L,-80,84,2,'rgba(255,255,255,.25)')});c.restore();
+  c.save();smooth(c,prof(THIGH,L));c.clip();soft(c,[[.715*L,-66],[.735*L,0],[.715*L,72]],12,.12);c.restore()});
+ blend(c,add(l.knee,[-4*k,-4*k]),50*k,m);bone(c,l.knee,l.ank,k,L=>{soft(c,[[-8,34],[14,38],[34,33]],13,.16,LT);soft(c,[[40,34],[48,22],[40,6]],10,.13)});
+ // 신발
+ c.save();c.translate(...l.ped);c.rotate(-l.tilt*R);c.scale(k,k);
+ line(c,[[-34,3],[34,3]],13,'#3a3d40');c.fillStyle='#d8402b';c.fillRect(-24,8,48,8);
+ const S=[[-186,30],[-120,20],[-40,15],[40,18],[84,27],[97,42],[80,58],[36,70],[-14,84],[-56,103],[-84,124],[-112,131],[-160,126],[-184,108],[-193,70]];
+ inside(c,S,grad(c,0,130,0,12,[[0,sh('#ffffff',m)],[.55,sh('#f1f2f0',m)],[1,sh('#a9adae',m)]]),()=>{
+  soft(c,[[-150,120],[-132,64],[-166,28]],14,.07);soft(c,[[-60,100],[-34,50],[-52,18]],10,.08);soft(c,[[20,74],[40,46],[36,18]],9,.07);
+  c.strokeStyle=`rgba(40,44,48,${far?.5:.32})`;c.lineWidth=2;curve(c,[[-84,122],[-40,86],[20,62],[78,50]]);c.stroke();curve(c,[[-150,30],[-140,74],[-120,90]]);c.stroke();
+  for(const[x,y]of[[34,40],[46,42],[58,40],[40,31],[52,31]])disc(c,[x,y],2.4,'rgba(30,32,34,.55)');
+  c.fillStyle=sh(p.g.fr,m);c.beginPath();c.moveTo(-190,64);c.quadraticCurveTo(-160,78,-150,60);c.lineTo(-160,24);c.lineTo(-200,24);c.fill()});
+ smooth(c,[[-184,34],[-150,22],[-60,13],[20,14],[76,24],[92,34],[70,25],[10,20],[-70,20],[-150,30]],sh('#1b1d1f',far?.7:1));
+ for(const[x,y]of[[-62,76],[-14,60]]){line(c,[[x,y],[x+20,y+16]],2,'#6d7275');disc(c,[x,y],11,sh('#33373a',m));disc(c,[x,y],8,sh('#b9bfc2',m));disc(c,[x,y],3,'#3a3e41')}
+ c.restore()};
+
+const drawTorso=(c,p)=>{const k=p.H/1750,g=p.g,J=g.jersey,bend=20*max(0,min(1,(50-trunkA(p))/30));
+ bone(c,p.hip,p.shd,k,L=>{const q=(t,y)=>[t*L,y];
+ const T=[q(-.19,10),q(-.17,62),q(-.07,100),q(.08,112),q(.3,114+bend),q(.55,115+bend),q(.78,104+bend*.5),q(.96,82),q(1.09,58),q(1.13,14),q(1.08,-44),q(.92,-78),q(.72,-94),q(.5,-93),q(.28,-86),q(.08,-80),q(-.1,-62),q(-.18,-28)];
+ inside(c,T,tone(c,-95,118,LYCRA),()=>{soft(c,[q(-.12,74),q(-.02,92),q(.08,86)],26,.06,'255,255,255');
+  // 저지
+  c.beginPath();c.moveTo(...q(.09,170));c.quadraticCurveTo(...q(.15,20),...q(.05,-150));c.lineTo(...q(1.3,-150));c.lineTo(...q(1.3,170));c.closePath();c.save();c.clip();
+  c.fillStyle=grad(c,0,-96,0,122+bend,[[0,sh(J,.55)],[.2,sh(J,.72)],[.5,sh(J,.92)],[.8,sh(J,1.12)],[.93,sh(J,1.25)],[1,sh(J,.86)]]);c.fillRect(-L,-200,3*L,400);
+  // 옆판과 가슴 띠
+  c.fillStyle=sh(g.fr,1);c.globalAlpha=.9;c.beginPath();c.moveTo(...q(.02,-58));c.bezierCurveTo(...q(.3,-48),...q(.6,-60),...q(.86,-72));c.lineTo(...q(.86,-160));c.lineTo(...q(0,-160));c.fill();c.globalAlpha=1;
+  c.strokeStyle=sh(g.logo,1);c.lineWidth=5;curve(c,[q(.02,-58),q(.3,-48),q(.6,-60),q(.86,-72)]);c.stroke();
+  // 등 주머니와 내용물
+  soft(c,[q(.16,96),q(.28,104+bend),q(.4,100+bend)],26,.09,'255,255,255');c.strokeStyle='rgba(20,20,24,.38)';c.lineWidth=2.4;curve(c,[q(.13,42),q(.27,50),q(.42,54)]);c.stroke();curve(c,[q(.42,54),q(.435,90),q(.42,150)]);c.stroke();soft(c,[q(.435,60),q(.45,90),q(.435,140)],11,.09);
+  // 척추선과 근육 볼륨
+  soft(c,[q(.62,66),q(.8,62),q(.93,28)],26,.05);soft(c,[q(.5,90+bend),q(.72,90+bend*.6),q(.92,66)],22,.1,'255,255,255');
+  // 주름
+  for(const[a,b,d,w]of[[[.12,-30],[.2,6],[.18,46],11],[[.2,-40],[.29,0],[.27,40],10],[[.3,-52],[.39,-8],[.37,34],8],[[.86,-20],[.72,-14],[.58,-44],14],[[.88,4],[.72,14],[.56,2],11],[[.9,26],[.78,42],[.64,42],9]])soft(c,[q(...a),q(...b),q(...d)],w,.075);
+  for(const[a,b,d]of[[[.16,-30],[.245,4],[.225,44]],[[.84,-6],[.72,2],[.58,-20]]])soft(c,[q(...a),q(...b),q(...d)],8,.13,'255,255,255');
+  // 밑단, 지퍼
+  hem(c,.105*L,-150,150,9,sh(J,.7));c.strokeStyle='rgba(25,25,28,.45)';c.lineWidth=3;curve(c,[q(1.06,-46),q(.9,-76),q(.7,-90)]);c.stroke();
+  c.restore();
+  // 저지에 적힌 모델명
+  c.save();c.translate(...q(.49,20));c.scale(1,-1);c.fillStyle=J==='#fbfbf6'?'#1b1c1e':'#ffffff';c.font='italic 800 62px "Barlow Condensed",Impact,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(st.model==='Soloist'?'SOLOIST':st.model,0,0,.36*L);c.restore();
+  soft(c,[q(.05,150),q(.11,20),q(.01,-140)],15,.12,'0,0,0')})})};
+
+const drawHead=(c,p)=>{const k=p.H/1750,t=trunkA(p),na=(max(28,t+4))*R,c7=add(p.shd,[cos(na)*20,sin(na)*20]),o=add(p.shd,[cos(na)*198*k,sin(na)*198*k+20]),hd=-(8+max(0,34-t)*.45)*R;
+ const nb=add(o,[-36*k,-30*k]);
+ // 목
+ bone(c,add(c7,[-6,14]),nb,k,L=>{inside(c,prof([[-.25,58,-58],[.0,58,-56],[.35,50,-48],[.7,48,-46],[1.1,52,-50],[1.35,40,-40]],L),grad(c,0,-55,0,58,[[0,sh(SKIN,.42)],[.35,sh(SKIN,.68)],[.7,sh(SKIN,.98)],[1,sh(SKIN,.8)]]),()=>{soft(c,[[-.1*L,-44],[.4*L,-14],[1.1*L,20]],15,.1);soft(c,[[0,-14],[.5*L,8],[1.1*L,34]],13,.09,LT);soft(c,[[.7*L,-50],[.95*L,-10],[1.2*L,20]],30,.13)});
+  // 옷깃
+  const J=p.g.jersey;inside(c,prof([[-.3,64,-66],[-.1,65,-64],[.08,61,-60],[.2,58,-57]],L),tone(c,-64,64,J),()=>{hem(c,.16*L,-70,70,5,sh(p.g.fr,1));soft(c,[[-.12*L,-60],[.0*L,0],[-.12*L,60]],12,.12)})});
+ c.save();c.translate(...o);c.rotate(hd);c.scale(k,k);
+ // 머리카락
+ smooth(c,[[-92,30],[-84,-8],[-66,-42],[-44,-52],[-30,-20],[-26,30]],'#2a1d17');
+ // 얼굴 옆선
+ const F=[[80,46],[88,24],[90,10],[86,0],[98,-12],[111,-25],[108,-33],[94,-36],[99,-44],[100,-49],[92,-53],[98,-58],[96,-65],[88,-70],[93,-81],[88,-95],[70,-102],[42,-94],[10,-76],[-20,-54],[-34,-30],[-38,10],[-30,60],[30,80]];
+ inside(c,F,grad(c,-40,-70,70,40,[[0,sh(SKIN,.58)],[.4,sh(SKIN,.88)],[.75,sh(SKIN,1.1)],[1,sh(SKIN,1.18)]]),()=>{
+  soft(c,[[-30,-52],[20,-84],[74,-100]],26,.13);soft(c,[[20,-8],[48,-24],[70,-34]],24,.11,LT);soft(c,[[34,-34],[54,-56],[62,-78]],20,.07);soft(c,[[80,-28],[76,-40],[82,-50]],7,.14);
+  soft(c,[[92,4],[102,-14],[108,-24]],7,.2,LT);soft(c,[[80,-78],[90,-84],[84,-94]],12,.12,LT);
+  smooth(c,[[84,-49],[93,-44],[101,-47],[99,-52],[99,-58],[92,-60],[86,-54]],'#b0624f');c.strokeStyle='rgba(70,22,16,.7)';c.lineWidth=2.2;curve(c,[[78,-52],[88,-50],[99,-53]]);c.stroke();disc(c,[99,-32],3,'rgba(80,30,18,.55)');
+  soft(c,[[-40,34],[30,24],[92,34]],24,.16)});
+ // 귀
+ inside(c,[[-22,12],[-10,20],[2,12],[3,-4],[-5,-22],[-14,-28],[-20,-14]],sh(SKIN,.95),()=>{soft(c,[[-12,14],[-1,4],[-8,-12]],6,.22);soft(c,[[-17,10],[-15,-6],[-13,-20]],5,.2,LT)});
+ // 턱끈
+ for(const x of[-34,34])line(c,[[x,22],[0,-40]],5,'#1d1f21');line(c,[[0,-40],[34,-82],[62,-104]],5,'#1d1f21');disc(c,[1,-41],5,'#4b5054');
+ // 고글
+ line(c,[[44,14],[4,8],[-14,6]],6,'#15171a');smooth(c,[[36,26],[70,31],[96,27],[106,12],[104,-8],[90,-19],[66,-17],[46,-4]],'#141619');
+ inside(c,[[42,22],[70,26],[94,22],[101,10],[99,-6],[88,-14],[68,-12],[50,-1]],grad(c,44,-14,98,26,[[0,'#1b3b52'],[.45,'#2f7f9c'],[.7,'#d98a4a'],[1,'#f3c98a']]),()=>{soft(c,[[52,20],[66,8],[72,-10]],9,.3,'255,255,255')});
+ // 헬멧
+ const H=[[-134,10],[-128,46],[-98,88],[-48,117],[12,126],[66,112],[102,74],[108,46],[100,34],[52,40],[4,34],[-40,18],[-74,-6],[-104,-18],[-126,-10]],fr=p.g.fr;
+ inside(c,H,grad(c,-40,-10,10,128,[[0,sh(fr,.55)],[.45,sh(fr,.92)],[.8,sh(fr,1.22)],[1,sh(fr,1.4)]]),()=>{
+  soft(c,[[-104,72],[-20,122],[74,92]],16,.12,'255,255,255');
+  for(const v of[[[70,96],[88,78],[60,68],[34,84]],[[26,112],[42,92],[4,76],[-20,94]],[[-34,104],[-18,82],[-56,60],[-78,78]],[[-90,64],[-74,46],[-104,24],[-118,40]],[[48,60],[52,52],[10,46],[8,56]],[[-10,54],[-8,44],[-50,26],[-56,38]]]){smooth(c,v,'#08090a');c.strokeStyle='rgba(255,255,255,.22)';c.lineWidth=2;c.stroke()}
+  soft(c,[[-130,0],[-40,14],[104,38]],15,.2,'0,0,0');c.strokeStyle=p.g.logo;c.lineWidth=6;curve(c,[[-112,2],[-60,14],[-12,42]]);c.stroke()});
+ line(c,[[-78,-8],[-70,-26],[-44,-30]],7,'#17191b');disc(c,[-74,-24],8,'#3b4043');
+ c.restore()};
+
+const UARM=[[-.17,20,-26],[-.08,46,-48],[.06,54,-57],[.25,50,-55],[.45,43,-47],[.65,37,-40],[.85,33,-37],[.98,32,-36],[1.05,16,-20]];
+const FARM=[[-.07,14,-20],[0,33,-35],[.1,42,-39],[.24,43,-37],[.42,36,-32],[.6,28,-26],[.76,23,-22],[.9,23,-22],[1,22,-22]];
+const drawArm=(c,p,far)=>{const k=p.H/1750,o=far?[14,6]:[0,0],s=add(p.shd,o),e=add(p.elb,o),h=add(p.hand,far?[10,4]:[0,0]),m=far?.6:1,J=p.g.jersey,d=atan2(h[1]-e[1],h[0]-e[0]),w=add(h,[cos(d),sin(d)],-52*k);
+ bone(c,e,w,k,L=>inside(c,prof(FARM,L),tone(c,-39,43,SKIN,m),()=>{soft(c,[[.02*L,8],[.3*L,14],[.66*L,2]],11,.1);soft(c,[[.05*L,28],[.24*L,32],[.5*L,24]],12,.14,LT);soft(c,[[.45*L,-8],[.7*L,-6],[.95*L,-8]],6,.12);soft(c,[[-.04*L,-22],[.05*L,-12],[.1*L,-26]],10,.1)}));
+ bone(c,s,e,k,L=>{inside(c,prof(UARM,L),tone(c,-56,53,SKIN,m),()=>{soft(c,[[.55*L,0],[.78*L,-6],[.98*L,2]],13,.11);soft(c,[[.62*L,24],[.75*L,25],[.88*L,20]],11,.14,LT);soft(c,[[.93*L,-14],[1.0*L,-20],[1.04*L,-6]],8,.13)});
+  c.save();c.beginPath();c.rect(-L,-120,1.6*L,240);c.clip();inside(c,prof(UARM.map(v=>[v[0],v[1]+5,v[2]-5]),L),tone(c,-62,59,J,m),()=>{
+   soft(c,[[-.1*L,30],[.12*L,40],[.36*L,32]],20,.1,'255,255,255');for(const[a,b,q]of[[[.02,-50],[.12,-16],[.08,16]],[[.18,-52],[.26,-22],[.24,8]],[[.36,-46],[.42,-14],[.38,20]]])soft(c,[[a[0]*L,a[1]],[b[0]*L,b[1]],[q[0]*L,q[1]]],8,.09);
+   hem(c,.56*L,-60,60,.07*L,sh(p.g.fr,m));hem(c,.518*L,-60,60,3,sh(p.g.logo,m))});c.restore();
+  c.save();smooth(c,prof(UARM,L));c.clip();soft(c,[[.615*L,-50],[.635*L,0],[.615*L,46]],11,.13);c.restore()});
+ blend(c,e,36*k,m);
+ // 손: 손등, 장갑, 감아쥔 손가락
+ const gl=sh('#2a2d31',m),r=st.grip==='drop'?-.85:.22;
+ bone(c,w,h,k,L=>{inside(c,[[-10,20],[14,25],[44,27],[62,20],[66,-4],[52,-26],[14,-24],[-10,-20]],tone(c,-26,27,'#2a2d31',m),()=>{soft(c,[[10,12],[30,18],[56,12]],8,.12,'255,255,255')});hem(c,-6,-21,21,9,sh(p.g.fr,m))});
+ c.save();c.translate(...h);c.rotate(r);c.scale(k,k);line(c,[[-22,8],[4,20],[26,24]],17,sh(SKIN,.72*m));
+ inside(c,[[-34,16],[-16,30],[16,32],[42,25],[50,8],[38,-8],[0,-12],[-30,-8]],tone(c,-12,32,'#2a2d31',m),()=>soft(c,[[-20,20],[10,26],[40,16]],9,.13,'255,255,255'));
+ for(let i=0;i<4;i++){const x=-20+i*18.5,y=2+i*1.5;line(c,[[x,y],[x+5,y-17]],18.5,gl);line(c,[[x+5,y-19],[x+8,y-37]],16,sh(SKIN,.66*m));line(c,[[x+6.5,y-20],[x+9,y-36]],11,sh(SKIN,1*m));disc(c,[x+1,y+6],4,'rgba(255,255,255,.13)')}
+ c.restore()};
+
+const pose=s=>{const p=setupOf(s);p.fore=s.fore;p.n5=s.s5;p.n2=s.s2;return p};
+const fit=(cv,x0,x1,y0,y1)=>{const r=cv.getBoundingClientRect(),d=min(devicePixelRatio||1,2),W=round(r.width*d),H=round(r.height*d);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}const s=min(W/(x1-x0),H/(y1-y0));return{W,H,d,s,ox:W/2-s*(x0+x1)/2,oy:H+s*y0}};
+const drawBike=(c,p,ph,rot)=>{const g=p.g,FA=[sqrt(g.fc**2-g.drop**2),g.drop],RA=[-sqrt(g.cs**2-g.drop**2),g.drop];drawWheel(c,RA,g,rot,1);drawWheel(c,FA,g,rot,0)
+ ;drawTop(c,p);drawFrame(c,p);drawDrive(c,p,ph)};
+const cv=$('cv');
+let P=null,PB=null,M=null;
+const paint=()=>{const c=cv.getContext('2d'),p=P,g=p.g,gy=g.drop-WR,v=fit(cv,-765,960,gy-60,max(1330,p.H*.845)),{W,H,d,s,ox,oy}=v;if(!W||!H)return;
+ c.setTransform(1,0,0,1,0,0);c.fillStyle=g.field;c.fillRect(0,0,W,H);const yG=oy-gy*s;
+ c.fillStyle=g.ghost;c.font=`italic 800 ${min(H*.62,W*(st.model==='Soloist'?.33:.62))}px "Barlow Condensed",Impact,sans-serif`;c.textAlign='left';c.textBaseline='alphabetic';c.fillText(st.model.toUpperCase(),W*.02,yG-H*.06);
+ c.fillStyle=g.ground;c.fillRect(0,yG,W,H-yG);
+ c.setTransform(s,0,0,-s,ox,oy);
+ c.fillStyle='rgba(0,0,0,.2)';for(const x of[-400,580]){c.beginPath();c.ellipse(x,gy-6,250,9,0,0,7);c.fill()}
+ const l=legAt(p,phase),f=legAt(p,phase+PI);
+ drawArm(c,p,true);drawLeg(c,p,f,true);drawCrank(c,f.ped,'#17181a');drawBike(c,p,phase,-wheel);drawCrank(c,l.ped,'#303336');
+ drawTorso(c,p);drawLeg(c,p,l,false);
+ drawHead(c,p);drawArm(c,p,false);
+ if(PB){const b=legAt(PB,phase);c.setLineDash([22,16]);line(c,[b.ped,b.ank,b.knee,PB.hip,PB.shd,PB.elb,PB.hand],8,'#e5341c');c.setLineDash([])}
+ if(showA){const a=live(p,l),ln='#fff';line(c,[l.ped,l.ank,l.knee,p.hip,p.shd,p.elb,p.hand],5,ln);c.setLineDash([12,12]);line(c,[p.hip,add(p.hip,[230,0])],4,ln);c.setLineDash([]);
+  for(const j of[l.ank,l.knee,p.hip,p.shd,p.elb]){disc(c,j,13,'#17181a');disc(c,j,8,'#fff')}
+  c.strokeStyle='#fff';c.lineWidth=5;c.beginPath();c.arc(...p.hip,120,0,trunkA(p)*R);c.stroke();
+  // 싯포스트 치수
+  const o=[-150,0],A=add(p.ax.c,o),B=add(add(p.ax.c,p.ax.d,st.post),o);line(c,[A,B],4,g.sh_==='#b4c9c1'?'#fff':'#17181a');for(const q of[A,B])line(c,[add(q,[-16,0]),add(q,[16,0])],4,g.sh_==='#b4c9c1'?'#fff':'#17181a');
+  c.setTransform(1,0,0,1,0,0);const fs=max(13,min(16,W/d/46))*d;c.font=`600 ${fs}px "Gothic A1","Malgun Gothic",sans-serif`;c.textAlign='center';c.textBaseline='middle';
+  const tag=(q,dx,dy,t)=>{const w=c.measureText(t).width+fs*.9,h=fs*1.6;let x=ox+q[0]*s+dx*d,y=oy-q[1]*s+dy*d;x=max(w/2+4,min(W-w/2-4,x));y=max(h/2+2,y);c.fillStyle='#17181a';c.beginPath();c.roundRect(x-w/2,y-h/2,w,h,4*d);c.fill();c.fillStyle='#fff';c.fillText(t,x,y+d)},z=s/d;
+  tag(l.knee,150*z+26,-34*z,`무릎 ${round(a.knee)}°`);tag(p.hip,-210*z-22,20*z,`고관절 ${round(a.hip)}°`);tag(mix(p.hip,p.shd,.5),-150*z-20,-150*z-6,`상체 ${round(M.trunk)}°`);tag(p.shd,60*z+24,125*z+10,`어깨 ${round(M.shoulder)}°`);tag(p.elb,-110*z-30,60*z+6,`팔꿈치 ${round(M.elbow)}°`);tag(l.ank,-160*z-22,10*z,`발목 ${round(a.ankle)}°`);tag(mix(A,B,.5),-70*z-20,0,`${st.post}mm`)}
+};
+
+/* ---------- 화면 갱신 ---------- */
+const save=()=>{try{localStorage.setItem('roadfit',JSON.stringify(st))}catch{}};
+const sg=(v,d=1)=>(v>0?'+':v<0?'−':'±')+abs(v).toFixed(d);
+const foreT=v=>v?`${v>0?'앞':'뒤'} ${abs(v)}mm`:'중앙';
+const ui=()=>{P=pose(st);PB=st.base?pose({...st,...st.base}):null;M=measure(st);const mb=st.base?measure({...st,...st.base}):null,m=M,sp=spTot(st);
+ document.body.dataset.bike=st.model;$('quote').textContent=quote(m);$('mb').style.width=m.agg+'%';$('mv').textContent=`${LV.find(l=>m.agg<l[0])[1]} ${m.agg}`;
+ $('mSel').value=st.model;$('sSel').value=st.size;$('crankO').textContent=st.crank+'mm';document.querySelectorAll('#crank button').forEach(b=>b.setAttribute('aria-pressed',+b.value===st.crank));
+ for(const k of['stem','fore','post'])$(k).value=st[k];$('stemO').textContent=st.stem+'mm';$('foreO').textContent=foreT(st.fore);$('postO').textContent=st.post+'mm';$('spO').textContent=sp+'mm';$('s5O').textContent=`5mm × ${st.s5}`;$('s2O').textContent=`2mm × ${st.s2}`;
+ document.querySelectorAll('[data-k]').forEach(b=>b.disabled=!legal({...st,[b.dataset.k]:st[b.dataset.k]+ +b.dataset.d}));
+ document.querySelectorAll('#grip button').forEach(b=>b.setAttribute('aria-pressed',b.value===st.grip));
+ $('undo').disabled=!hist.length;$('base').textContent=st.base?'비교 끝내기':'지금 자세를 기준으로';$('rpm').value=st.rpm;$('rpmN').textContent=st.rpm+'rpm';
+ $('delta').textContent=note||'부품을 조절하면 어떤 각도가 얼마나 바뀌는지 여기에 바로 나옵니다.';
+ $('rows').innerHTML=Object.entries(RG).map(([k,[n,a,b,lo,hi,tl,th]])=>{const v=m[k],q=x=>max(0,min(100,(x-a)/(b-a)*100)),low=v<lo,high=v>hi,soft=(k==='elbow'&&low)||(k==='kneeTop'&&high)||(k==='trunk'&&high)||(k==='hip'&&high),U=k==='kops'?'mm':'°',D=k==='kops'?0:1;
+  return`<div class="row ${(low||high)&&!soft?'bad':''}"><p><span>${n}</span><b>${k==='kops'?sg(v,0):v.toFixed(D)}${U}${mb?` <small>${sg(v-mb[k],D)}</small>`:''}</b></p><div class="bar"><u style="left:${q(lo)}%;width:${q(hi)-q(lo)}%"></u><s style="left:${q(v)}%"></s></div><small class="s">${low?tl:high?th:'권장 범위 안'} (${lo}~${hi}${U})</small></div>`}).join('');
+ $('nums').innerHTML=[['안장 높이 (BB부터)',m.sh],['안장과 핸들 낙차',m.drop],['안장 중심에서 손까지',m.reach],['스페이서 포함 핸들 스택',P.B[1]]].map(([a,b])=>`<div><dt>${a}</dt><dd>${round(b)}mm</dd></div>`).join('');
+ const t=tipsOf(m);if(st.post<110)t.push(['포스트가 거의 안 뽑혀요. 프레임이 한 사이즈 클 수 있어요.',null]);if(st.post>290)t.push(['포스트가 많이 뽑혀요. 한 사이즈 큰 프레임도 살펴보세요. 최소 삽입선도 확인해야 해요.',null]);
+ $('tips').innerHTML=t.length?t.map((x,k)=>`<div class="tip"><span>${x[0]}</span>${x[1]?`<button type="button" data-t="${k}">${x[2]}</button>`:''}</div>`).join(''):'<p class="tip">지금은 손댈 곳이 없어요. 이대로 나가시면 됩니다.</p>';
+ $('tips').onclick=e=>{const b=e.target.closest('[data-t]');if(b)change(t[b.dataset.t][1])};
+ save();if(!playing)paint()};
+const FN={crank:['크랭크',v=>v+'mm'],stem:['스템',v=>v+'mm'],fore:['안장',foreT],post:['싯포스트',v=>v+'mm'],s5:['5mm 스페이서',v=>v+'개'],s2:['2mm 스페이서',v=>v+'개'],grip:['손 위치',v=>GRIP[v][0]],model:['모델',v=>v],size:['사이즈',v=>v]};
+const change=(d,quiet)=>{const n={...st,...d};if(!legal(n)){ui();return}if(Object.keys(d).every(k=>st[k]===d[k]))return;const a=measure(st);hist.push(JSON.stringify(st));if(hist.length>80)hist.shift();const old=st;st=n;say++;const b=measure(st),lv=x=>LV.findIndex(l=>x.agg<l[0]);if(lv(a)!==lv(b))say=0;
+ const k=Object.keys(d).filter(k=>FN[k]&&old[k]!==st[k])[0];const ds=['knee','hip','trunk','shoulder'].map(x=>[RG[x][0],b[x]-a[x]]).filter(x=>abs(x[1])>=.05).sort((x,y)=>abs(y[1])-abs(x[1])).slice(0,3).map(x=>`${x[0]} ${sg(x[1])}°`);
+ note=k?`${FN[k][0]} ${FN[k][1](old[k])} → ${FN[k][1](st[k])}. ${ds.length?ds.join(', '):'각도 변화는 거의 없어요'}, 공격성 ${sg(b.agg-a.agg,0)}.`:'';ui()};
+// 프레임을 바꿔도 안장 높이는 유지
+const swap=d=>{const h=saddleH(st),n={...st,...d};change({...d,post:postFor(n,h)})};
+
+/* ---------- 시작 화면 ---------- */
+let auto=true,back=null;
+const rd=(id,lo,hi,nm)=>{const v=$(id).value.trim();if(!v&&!$(id).validity.badInput)return[null,''];const x=+v;return v&&x>=lo&&x<=hi?[x,'']:[null,`${nm}는 ${lo}~${hi}cm로 적어주세요.`]};
+const setupUI=()=>{const F={h:[140,205,'키'],i:[60,100,'인심 길이'],w:[135,215,'윙스팬 길이']},er={};for(const k in F)[st[k],er[k]]=rd(k,...F[k]);const b=bodyOf(st);
+ if(auto||!st.size)st.size=recSize(b.h);const est={h:b.h,i:b.i,w:b.w};
+ for(const k in F){$(k).placeholder=(est[k]/10).toFixed(0);$(k+'N').textContent=er[k]||(st[k]?'입력한 값으로 계산':`비워두면 ${(est[k]/10).toFixed(1)}cm로 계산`);$(k+'N').className=er[k]?'err':'';$(k).setAttribute('aria-invalid',!!er[k])}
+ if(!er.i&&st.i&&(st.i*10/b.h<.41||st.i*10/b.h>.53)){$('iN').textContent='키에 비해 드문 비율이에요. 바지 길이가 아니라 가랑이부터 바닥까지인지 확인하세요.'}
+ $('start').disabled=!!(er.h||er.i||er.w);document.body.dataset.bike=st.model;
+ document.querySelectorAll('#bikes button').forEach(x=>x.setAttribute('aria-pressed',x.value===st.model));
+ $('sizes').innerHTML=SZ.map(z=>`<button type="button" value="${z}" aria-pressed="${z===st.size}">${z}</button>`).join('');$('sizeN').textContent=`키 ${(b.h/10).toFixed(0)}cm 기준 추천은 ${recSize(b.h)}입니다.`;thumbs()};
+const thumbs=()=>document.querySelectorAll('#bikes canvas').forEach(k=>{const m=k.dataset.m,p=pose(defaults({...DEF,model:m,size:st.size||54,h:st.h,i:st.i,w:st.w})),c=k.getContext('2d'),v=fit(k,-760,950,-290,860);if(!v.W)return;c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,v.W,v.H);c.setTransform(v.s,0,0,-v.s,v.ox,v.oy);drawCrank(c,[-p.crank,0],'#17181a');drawBike(c,p,PI/2,.2);drawCrank(c,[p.crank,0],'#303336')});
+const show=()=>{$('setup').hidden=st.on;$('fit').hidden=!st.on;if(st.on)ui();else{for(const k of['h','i','w'])$(k).value=st[k]??'';setupUI()}};
+
+$('bikes').innerHTML=Object.keys(G).map(m=>`<button type="button" value="${m}" data-bike="${m}"><b>${m}</b><span>${G[m].desc}</span><canvas data-m="${m}" aria-hidden="true"></canvas></button>`).join('');
+$('mSel').innerHTML=Object.keys(G).map(m=>`<option>${m}</option>`).join('');$('sSel').innerHTML=SZ.map(z=>`<option value="${z}">사이즈 ${z}</option>`).join('');
+$('crank').innerHTML=[160,162.5,165,167.5,170,172.5].map(v=>`<button type="button" value="${v}">${v}</button>`).join('');
+$('grip').innerHTML=Object.entries(GRIP).map(([k,v])=>`<button type="button" value="${k}">${v[0]}</button>`).join('');
+$('bikes').onclick=e=>{const b=e.target.closest('button');if(b){st.model=b.value;setupUI()}};
+$('sizes').onclick=e=>{const b=e.target.closest('button');if(b){auto=false;st.size=+b.value;setupUI();$('sizes').querySelector('[aria-pressed=true]').focus()}};
+$('form').oninput=setupUI;
+$('form').onsubmit=e=>{e.preventDefault();if($('start').disabled)return;defaults(st);st.on=true;hist=[];note='';show();scrollTo(0,0)};
+$('edit').onclick=()=>{back=JSON.stringify(st);st.on=false;auto=false;$('cont').hidden=false;show();scrollTo(0,0)};
+$('cont').onclick=()=>{st=JSON.parse(back);show();scrollTo(0,0)};
+$('mSel').onchange=e=>swap({model:e.target.value});$('sSel').onchange=e=>swap({size:+e.target.value});
+$('crank').onclick=e=>e.target.value&&change({crank:+e.target.value});$('grip').onclick=e=>e.target.value&&change({grip:e.target.value});
+for(const k of['stem','fore','post'])$(k).oninput=e=>change({[k]:+e.target.value});
+document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>change({[b.dataset.k]:st[b.dataset.k]+ +b.dataset.d}));
+$('undo').onclick=()=>{if(hist.length){st={...st,...JSON.parse(hist.pop())};note='한 단계 되돌렸어요.';ui()}};
+$('reset').onclick=()=>{hist.push(JSON.stringify(st));defaults(st);note='처음 추천값으로 돌아왔어요.';ui()};
+$('base').onclick=()=>{const{model,size,crank,stem,s5,s2,fore,post,grip}=st;st.base=st.base?null:{model,size,crank,stem,s5,s2,fore,post,grip};note=st.base?'지금 자세를 빨간 점선으로 고정했어요. 이제 조절하면 차이가 보입니다.':'';ui()};
+const pp=v=>{playing=v;$('pp').textContent=v?'정지':'재생';if(!v&&P)paint()};
+$('pp').onclick=()=>pp(!playing);$('p3').onclick=()=>{phase=PI/2;pp(false)};$('p6').onclick=()=>{phase=PI;pp(false)};
+$('ang').onclick=()=>{showA=!showA;$('ang').setAttribute('aria-pressed',showA);paint()};
+$('rpm').oninput=e=>{st.rpm=+e.target.value;$('rpmN').textContent=st.rpm+'rpm';save()};
+const ro=new ResizeObserver(()=>{if(st.on){if(P)paint()}else thumbs()});ro.observe(cv);document.querySelectorAll('#bikes canvas').forEach(x=>ro.observe(x));
+document.fonts?.ready.then(()=>st.on?P&&paint():thumbs());
+let last=0;const tick=t=>{const dt=min(.05,(t-last)/1000);last=t;if(st.on&&playing&&P){phase=(phase+dt*st.rpm/60*2*PI)%(2*PI);wheel=(wheel+dt*st.rpm/60*2*PI*1.7)%(2*PI);paint()}requestAnimationFrame(tick)};
+const start=d=>{let s=d&&d.st;if(!s)try{s=JSON.parse(localStorage.getItem('roadfit'))}catch{}
+ if(s&&G[s.model]&&(!s.on||(SZ.includes(s.size)&&legal(s)&&GRIP[s.grip]))){st={...DEF,...s};if(!(d&&d.st))st.on=false;auto=!st.h}
+ pp(playing);show();requestAnimationFrame(tick)};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({st}));
+hot?.ready?hot.ready(start):start(hot?.data??{});
+window.__fit={measure,defaults,DEF,get st(){return st}};
+}
+</script>
+</body></html>
