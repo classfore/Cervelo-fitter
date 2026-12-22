@@ -123,7 +123,7 @@ a{color:var(--acc)}
       <label for="i">인심 (cm)<input id="i" type="number" inputmode="decimal" min="60" max="100" step="0.1"><small id="iN"></small></label>
       <label for="w">윙스팬 (cm)<input id="w" type="number" inputmode="decimal" min="135" max="215" step="0.1"><small id="wN"></small></label>
     </div>
-    <div><h2 style="margin-bottom:10px">프레임 사이즈</h2><div class="chips sizes" id="sizes"></div><small id="sizeN" style="display:block;margin-top:8px"></small></div>
+    <div><h2 style="margin-bottom:10px">프레임 사이즈</h2><div class="chips sizes" id="sizes"></div><p id="bigN" class="err" aria-live="polite" style="font-size:22px;font-weight:800;margin-top:8px"></p><small id="sizeN" style="display:block;margin-top:8px"></small></div>
     <div><button class="go" id="start" style="min-height:56px;padding:0 34px;font-size:18px">피팅 시작</button> <button id="cont" type="button" hidden style="min-height:56px;padding:0 24px;font-size:18px">하던 피팅 계속하기</button></div><small>Cervélo와 무관한 비공식 팬 제작 도구입니다.</small>
   </form>
 </main>
@@ -188,6 +188,8 @@ let st={...DEF},hist=[],phase=.6,playing=!matchMedia('(prefers-reduced-motion:re
 /* ---------- 치수 ---------- */
 const bodyOf=s=>{const a=[];if(s.i)a.push(s.i/.465);if(s.w)a.push(s.w);const h=s.h||(a.length?a.reduce((x,y)=>x+y)/a.length:170);return{h:h*10,i:(s.i||h*.465)*10,w:(s.w||h)*10}};
 const recSize=h=>h<1680?48:h<1770?51:h<1840?54:h<1900?56:h<1960?58:61;
+// 추천보다 두 사이즈 이상 클 때의 멘트. 피팅 화면에서는 사이즈나 모델을 바꾼 직후에만 보인다
+let sizeSay=true;const BIG='누워서 타시려고요?',tooBig=s=>SZ.indexOf(s.size)-SZ.indexOf(recSize(bodyOf(s).h))>=2;
 const geo=(m,size)=>{const g=G[m],k=SZ.indexOf(size),o={...g};for(const p in g)if(Array.isArray(g[p]))o[p]=g[p][k];return o};
 // 안장 중심축: S5는 공식 '시트각 기준 안장높이'를 지나는 더 선 포스트
 const seatAxis=g=>{const a=g.sta*R;if(!g.sh)return{c:[-g.st*cos(a),g.st*sin(a)],d:[-cos(a),sin(a)]};
@@ -224,7 +226,7 @@ const LV=[[18,'산책',['바구니만 달면 완벽해요. 한강 가시죠?','�
 [62,'레이스',['오, 오늘 KOM 하나 가져가시겠는데요?','본격적이네요. 코어 운동은 하고 계시죠?','바람이 라이더님을 못 알아보고 지나갑니다.']],
 [70,'공격적',['선수세요? 등번호 어디 두셨어요?','선수세요? 앞바퀴랑 눈 마주치겠어요.','선수세요? 멋있긴 한데 30분 뒤 목이 말을 걸 거예요.']],
 [101,'선수',['선수세요? 팀카는 어디쯤 오고 있나요?','선수세요? 아니면 허리를 집에 두고 오셨나요?','선수세요? 핸들바에 턱 닿겠어요. 스페이서도 자전거 부품입니다.']]];
-const quote=m=>{if(m.knee>157)return'안장 위에서 발레 하세요? 까치발이에요.';if(m.knee<125)return'무릎이 귀에 닿겠어요. 안장 좀 뽑아주세요.';if(m.shoulder>112)return'핸들바가 옆 동네에 있네요. 팔이 고생이에요.';const l=LV.find(l=>m.agg<l[0]);return l[2][say%3]};
+const quote=m=>{if(sizeSay&&tooBig(st))return BIG;if(m.knee>157)return'안장 위에서 발레 하세요? 까치발이에요.';if(m.knee<125)return'무릎이 귀에 닿겠어요. 안장 좀 뽑아주세요.';if(m.shoulder>112)return'핸들바가 옆 동네에 있네요. 팔이 고생이에요.';const l=LV.find(l=>m.agg<l[0]);return l[2][say%3]};
 const RG={ // [이름, 표시최소, 표시최대, 권장최소, 권장최대, 낮을 때, 높을 때]
 knee:['무릎 최대 폄',120,175,138,150,'덜 펴짐, 안장이 낮아요','너무 펴짐, 안장이 높아요'],
 kneeTop:['무릎 최대 굽힘',50,95,62,90,'많이 접혀요','여유로워요'],
@@ -475,7 +477,7 @@ const ui=()=>{P=pose(st);PB=st.base?pose({...st,...st.base}):null;M=measure(st);
  $('tips').onclick=e=>{const b=e.target.closest('[data-t]');if(b)change(t[b.dataset.t][1])};
  save();if(!playing)paint()};
 const FN={crank:['크랭크',v=>v+'mm'],stem:['스템',v=>v+'mm'],fore:['안장',foreT],post:['싯포스트',v=>v+'mm'],s5:['5mm 스페이서',v=>v+'개'],s2:['2mm 스페이서',v=>v+'개'],grip:['손 위치',v=>GRIP[v][0]],model:['모델',v=>v],size:['사이즈',v=>v]};
-const change=(d,quiet)=>{const n={...st,...d};if(!legal(n)){ui();return}if(Object.keys(d).every(k=>st[k]===d[k]))return;const a=measure(st);hist.push(JSON.stringify(st));if(hist.length>80)hist.shift();const old=st;st=n;say++;const b=measure(st),lv=x=>LV.findIndex(l=>x.agg<l[0]);if(lv(a)!==lv(b))say=0;
+const change=(d,quiet)=>{const n={...st,...d};if(!legal(n)){ui();return}if(Object.keys(d).every(k=>st[k]===d[k]))return;const a=measure(st);hist.push(JSON.stringify(st));if(hist.length>80)hist.shift();const old=st;st=n;say++;sizeSay='size' in d||'model' in d;const b=measure(st),lv=x=>LV.findIndex(l=>x.agg<l[0]);if(lv(a)!==lv(b))say=0;
  const k=Object.keys(d).filter(k=>FN[k]&&old[k]!==st[k])[0];const ds=['knee','hip','trunk','shoulder'].map(x=>[RG[x][0],b[x]-a[x]]).filter(x=>abs(x[1])>=.05).sort((x,y)=>abs(y[1])-abs(x[1])).slice(0,3).map(x=>`${x[0]} ${sg(x[1])}°`);
  note=k?`${FN[k][0]} ${FN[k][1](old[k])} → ${FN[k][1](st[k])}. ${ds.length?ds.join(', '):'각도 변화는 거의 없어요'}, 공격성 ${sg(b.agg-a.agg,0)}.`:'';ui()};
 // 프레임을 바꿔도 안장 높이는 유지
@@ -490,7 +492,7 @@ const setupUI=()=>{const F={h:[140,205,'키'],i:[60,100,'인심 길이'],w:[135,
  if(!er.i&&st.i&&(st.i*10/b.h<.41||st.i*10/b.h>.53)){$('iN').textContent='키에 비해 드문 비율이에요. 바지 길이가 아니라 가랑이부터 바닥까지인지 확인하세요.'}
  $('start').disabled=!!(er.h||er.i||er.w);document.body.dataset.bike=st.model;
  document.querySelectorAll('#bikes button').forEach(x=>x.setAttribute('aria-pressed',x.value===st.model));
- $('sizes').innerHTML=SZ.map(z=>`<button type="button" value="${z}" aria-pressed="${z===st.size}">${z}</button>`).join('');$('sizeN').textContent=`키 ${(b.h/10).toFixed(0)}cm 기준 추천은 ${recSize(b.h)}입니다.`;thumbs()};
+ $('sizes').innerHTML=SZ.map(z=>`<button type="button" value="${z}" aria-pressed="${z===st.size}">${z}</button>`).join('');$('sizeN').textContent=`키 ${(b.h/10).toFixed(0)}cm 기준 추천은 ${recSize(b.h)}입니다.`;$('bigN').textContent=tooBig(st)?BIG:'';thumbs()};
 const thumbs=()=>document.querySelectorAll('#bikes canvas').forEach(k=>{const m=k.dataset.m,p=pose(defaults({...DEF,model:m,size:st.size||54,h:st.h,i:st.i,w:st.w})),c=k.getContext('2d'),v=fit(k,-760,950,-290,860);if(!v.W)return;c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,v.W,v.H);c.setTransform(v.s,0,0,-v.s,v.ox,v.oy);drawCrank(c,[-p.crank,0],'#17181a');drawBike(c,p,PI/2,.2);drawCrank(c,[p.crank,0],'#303336')});
 const show=()=>{$('setup').hidden=st.on;$('fit').hidden=!st.on;if(st.on)ui();else{for(const k of['h','i','w'])$(k).value=st[k]??'';setupUI()}};
 
@@ -501,7 +503,7 @@ $('grip').innerHTML=Object.entries(GRIP).map(([k,v])=>`<button type="button" val
 $('bikes').onclick=e=>{const b=e.target.closest('button');if(b){st.model=b.value;setupUI()}};
 $('sizes').onclick=e=>{const b=e.target.closest('button');if(b){auto=false;st.pick=true;st.size=+b.value;setupUI();$('sizes').querySelector('[aria-pressed=true]').focus()}};
 $('form').oninput=()=>{auto=true;st.pick=false;setupUI()};
-$('form').onsubmit=e=>{e.preventDefault();if($('start').disabled)return;defaults(st);st.on=true;hist=[];note='';show();scrollTo(0,0)};
+$('form').onsubmit=e=>{e.preventDefault();if($('start').disabled)return;defaults(st);sizeSay=true;st.on=true;hist=[];note='';show();scrollTo(0,0)};
 $('edit').onclick=()=>{back=JSON.stringify(st);st.on=false;auto=false;$('cont').hidden=false;show();scrollTo(0,0)};
 $('cont').onclick=()=>{st=JSON.parse(back);show();scrollTo(0,0)};
 $('mSel').onchange=e=>swap({model:e.target.value});$('sSel').onchange=e=>swap({size:+e.target.value,pick:true});
