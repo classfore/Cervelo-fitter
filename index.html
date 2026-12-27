@@ -122,6 +122,7 @@ details p{margin-top:10px;font-size:14px;color:var(--mute)}
 .f p{font-size:15px}.f small{font-size:13px}.f .bar{margin:2px 0}
 .lead{font-size:15px;color:var(--mute);margin:6px 0 12px;word-break:keep-all}
 .cmp{width:100%;table-layout:fixed;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}.cmp th,.cmp td{padding:9px 2px;border-top:1px solid var(--line);text-align:center;font-weight:500}.cmp tr:first-child>*{border-top:0;font-weight:700}.cmp th:first-child{width:28%;text-align:left;color:var(--mute);word-break:keep-all}.cmp .on{background:color-mix(in srgb,var(--acc) 13%,transparent);color:var(--acc);font-weight:700}
+.cmp.ref th:first-child{width:48%}.cmp.ref small{display:block;font-weight:400}.cmp.ref td{font-weight:700}
 #plan{padding-left:1.3em;display:grid;gap:12px;font-size:16px}#plan small{display:block}
 .sg{border-top:1px solid var(--line);padding:12px 0;display:grid;grid-template-columns:130px 1fr;gap:4px 16px;font-size:15px}.sg b span{display:block;font-weight:500;font-size:13px;color:var(--mute)}
 @media(max-width:600px){.cmp{font-size:13px}.sg{grid-template-columns:1fr}}
@@ -176,7 +177,7 @@ details p{margin-top:10px;font-size:14px;color:var(--mute)}
     <details class="card"><summary>계산 기준과 한계</summary>
       <p>프레임 수치는 Cervélo 공식 지오메트리 표(<a href="https://www.cervelo.com/collections/s5">S5</a>, <a href="https://www.cervelo.com/collections/r5">R5</a>, <a href="https://www.cervelo.com/collections/soloist">Soloist</a>, <a href="https://www.cephas.kr/goods/goods.view.php?gidx=6605">Áspero-5 2026년형</a>, 2026년 12월 확인)입니다. 프레임 윤곽은 네 모델 모두 공식 측면 사진에서 잰 좌표를 따랐고, 다른 사이즈는 지오메트리에 맞춰 늘리거나 줄였습니다.</p>
       <p>스템 각도(S5 −3°, 나머지 −6°), 핸들바 리치 80mm, S5 싯포스트 기울기는 추정값입니다. 스템 70~140mm는 시뮬레이션 범위라 일체형 콕핏에 실제로 없는 길이도 있습니다. 스페이서는 S5 공식 한도인 30mm를 네 모델에 똑같이 적용했습니다.</p>
-      <p>빈 치수는 인심 = 키의 46.5%, 윙스팬 = 키로 채웁니다. 안장 높이는 인심 × 0.883에서 출발하고, 그 높이에서 무릎이 147°보다 더 펴지면 그만큼 낮춥니다. 수준별 추천은 무릎과 상체 각도 목표(초보자 142°와 50°, 동호인 145°와 45°, 선수 148°와 34°)에 가까운 조합이고, 이 목표는 추정값입니다. 내 몸 기준 스템은 그 사이즈에 맞는 키의 라이더가 기본 세팅에서 갖는 핸들 거리를 팔과 몸통 길이에 맞춰 옮긴 추정값입니다. 스템 10mm는 상체를 0.5° 안팎, 어깨를 1.5° 안팎 바꿉니다. 안장이 그대로라 손만 앞으로 가기 때문입니다. 팔꿈치는 핸들이 멀거나 낮으면 펴지고 가까우면 굽는다고 가정했습니다. 골반은 안장에 닿는 점을 축으로 구르고, 중립에서 1° 앞으로 굴릴 때 팔꿈치가 0.8° 더 굽는다고 가정했습니다. 핸들이 낮아지면 숙인 각도의 60%는 골반이, 나머지는 허리가 맡습니다. 이 비율과 골반, 허리의 권장 범위는 측정값이 아닌 추정값입니다. 관절 각도는 평균 신체 비율로 만든 2D 모델 값이며 유연성, 클릿, 안장 모양은 반영하지 않습니다.</p>
+      <p>빈 치수는 인심 = 키의 46.5%, 윙스팬 = 키로 채웁니다. 안장 높이는 인심 × 0.883에서 출발하고, 그 높이에서 무릎이 147°보다 더 펴지면 그만큼 낮춥니다. 수준별 추천은 무릎과 상체 각도 목표(초보자 142°와 50°, 동호인 145°와 45°, 선수 148°와 34°)에 가까운 조합이고, 이 목표는 추정값입니다. 추천 스템은 그 사이즈에 맞는 키의 라이더가 완성차 기본 스템으로 갖는 핸들 거리를 내 팔과 몸통 길이에 맞춰 옮긴 값이고, 같은 크기 자전거의 흔한 범위와 실제로 파는 길이를 크게 벗어나지 않게 제한했습니다. 스템 10mm는 상체를 0.5° 안팎, 어깨를 1.5° 안팎 바꿉니다. 안장이 그대로라 손만 앞으로 가기 때문입니다. 팔꿈치는 핸들이 멀거나 낮으면 펴지고 가까우면 굽는다고 가정했습니다. 골반은 안장에 닿는 점을 축으로 구르고, 중립에서 1° 앞으로 굴릴 때 팔꿈치가 0.8° 더 굽는다고 가정했습니다. 핸들이 낮아지면 숙인 각도의 60%는 골반이, 나머지는 허리가 맡습니다. 이 비율과 골반, 허리의 권장 범위는 측정값이 아닌 추정값입니다. 관절 각도는 평균 신체 비율로 만든 2D 모델 값이며 유연성, 클릿, 안장 모양은 반영하지 않습니다.</p>
       <p>Cervélo와 무관한 비공식 도구입니다. 통증이 있거나 실제로 세팅을 바꿀 때는 피터와 확인하세요.</p>
     </details>
     <div id="end"><button class="go" id="done" type="button">피팅 완료하고 리포트 보기</button></div>
@@ -189,7 +190,7 @@ details p{margin-top:10px;font-size:14px;color:var(--mute)}
   <section class="card"><h2 style="margin-bottom:16px">최종 피팅값</h2><dl id="sheet"></dl></section>
   <section class="card"><h2 style="margin-bottom:8px">이 순서로 바꿔보세요</h2><ol id="plan"></ol></section>
   <section id="finds" aria-label="논문 기반 피드백"></section>
-  <section class="card"><h2>스템을 10mm씩 바꾸면</h2><p class="lead" id="stL"></p><table class="cmp" id="stT"></table></section>
+  <section class="card"><h2>스템을 10mm씩 바꾸면</h2><p class="lead" id="stL"></p><table class="cmp ref" id="stR"></table><p class="lead">출처: 기본 스템은 판매점 사양(<a href="https://www.lakesbikes.com.au/2026-cervelo-r5-dura-ace-di2.html" target="_blank" rel="noopener">R5</a>, <a href="https://www.bikeradar.com/news/2026-cervelo-soloist" target="_blank" rel="noopener">Soloist</a>, <a href="https://www.lvr-cycles.com/en/road-framesets/9499-cervelo-s5-carbon-aero-frameset-five-black-2026.html" target="_blank" rel="noopener">S5</a>, <a href="https://www.cephas.kr/goods/goods.view.php?gidx=6605" target="_blank" rel="noopener">Áspero-5</a>), 흔한 범위는 <a href="https://www.myvelofit.com/stem-calculator/" target="_blank" rel="noopener">MyVeloFit</a>, 키로 본 평균은 <a href="https://forum.slowtwitch.com/t/ideal-stem-length-for-road-bike/643958" target="_blank" rel="noopener">Slowtwitch 포럼</a>의 피터 글이에요. <span id="stP"></span></p><table class="cmp" id="stT"></table></section>
   <section class="card"><h2>크랭크 길이를 바꾸면</h2><p class="lead" id="crL"></p><table class="cmp" id="crT"></table></section>
   <section class="card"><h2>타다가 이런 신호가 오면</h2><p class="lead">피팅을 받으러 온 사이클리스트 1,505명이 말한 불편 가운데 많은 순서예요. 먼저 살펴볼 곳은 지금 세팅에 맞춰 골랐습니다.</p><div id="sig"></div></section>
   <section class="card"><h2>참고한 논문</h2><p class="lead">자전거 자세 연구는 아직 근거가 약한 편이에요. 2024년 체계적 고찰은 47편을 분석했는데 품질이 '좋음'인 연구가 없었고, 크랭크 길이와 핸들 높이에는 뚜렷한 권고가 없다고 정리했습니다. 반면 동호인 162명을 무작위로 나눈 실험에서는 3D 피팅을 받은 쪽이 자세 안내문만 받은 쪽보다 통증, 피로, 편안함이 더 좋아졌어요.</p><ol id="refs"></ol></section>
@@ -227,7 +228,17 @@ const seatAxis=g=>{const a=g.sta*R;if(!g.sh)return{c:[-g.st*cos(a),g.st*sin(a)],
  const b=79*R,y=g.st*sin(a),p=[-g.sh*cos(a),g.sh*sin(a)];return{c:[p[0]+(p[1]-y)/Math.tan(b),y],d:[-cos(b),sin(b)]}};
 const postFor=(s,target)=>{const g=geo(s.model,s.size),x=seatAxis(g);let best=60,e=1e9;for(let p=60;p<=340;p+=2){const q=hypot(x.c[0]+x.d[0]*p,x.c[1]+x.d[1]*p);if(abs(q-target)<e){e=abs(q-target);best=p}}return best};
 const saddleH=s=>{const x=seatAxis(geo(s.model,s.size));return hypot(x.c[0]+x.d[0]*s.post,x.c[1]+x.d[1]*s.post)};
-const defaults=(s,raw)=>{const b=bodyOf(s);Object.assign(s,{crank:b.h<1620?160:b.h<1700?165:b.h<1800?170:172.5,stem:(s.model==='Aspero'?{48:70,51:80,54:90,56:100,58:110,61:120}:{48:80,51:90,54:100,56:110,58:110,61:120})[s.size],s5:2,s2:0,fore:0,pel:0,grip:'hood',base:null});if(s.model==='Aspero')s.crank=s.size<58?170:172.5;s.post=postFor(s,b.i*.883);while(s.post>60&&measure(s).knee>147)s.post-=2;if(!raw)s.stem=max(70,s.stem-10,min(s.stem+10,round(bestStem(s)/10)*10));return s};
+// 완성차 기본 스템 (S5, R5, Soloist 2026 판매점 사양, Áspero-5는 Cephas)과 같은 크기 자전거의 흔한 범위 (MyVeloFit 표)
+const stockStem=s=>(s.model==='Aspero'?[70,80,90,100,110,120]:[80,90,100,100,110,120])[SZ.indexOf(s.size)];
+const usualStem=s=>(s.model==='Aspero'?[[60,90],[60,90],[70,100],[80,110],[90,120],[100,130]]:[[80,100],[80,100],[90,110],[100,120],[110,130],[120,140]])[SZ.indexOf(s.size)];
+// 피터 경험칙: 키 152cm는 70mm, 193cm는 130mm, 그 사이는 비례
+const tallStem=s=>max(70,min(130,round((70+(bodyOf(s).h/10-152.4)*60/40.6)/5)*5));
+// 공개 포럼 글에서 모은 로드 라이더 30명의 [키 cm, 스템 mm]. TrainerRoad 16, CycleChat 6, 클리앙 4, ForoMTB 4 (2026년 12월)
+// 산악용, 퀼 스템, 불편하다고 쓴 세팅, 같은 사람의 중복 글은 뺐다
+const RIDERS=[[174,90],[174,90],[174,90],[182,110],[178,100],[170,90],[185,140],[180,100],[170,100],[170,90],[175,120],[178,110],[174,100],[178,105],[178,110],[183,110],[177,110],[183,90],[183,90],[183,110],[185,130],[175,110],[173,90],[177,100],[183,110],[189,120],[178,90],[173.5,90],[180,120],[173,130]];
+// 키 차이 4cm 이내가 5명 이상일 때만 가운데값과 중간 절반의 범위를 낸다
+const peers=s=>{if(s.model==='Aspero')return null;const h=bodyOf(s).h/10,v=RIDERS.filter(r=>abs(r[0]-h)<=4).map(r=>r[1]).sort((a,b)=>a-b),q=p=>{const i=(v.length-1)*p,k=Math.floor(i);return round((v[k]+((v[k+1]??v[k])-v[k])*(i-k))/5)*5};return v.length<5?null:{n:v.length,lo:q(.25),mid:q(.5),hi:q(.75)}};
+const defaults=(s,raw)=>{const b=bodyOf(s);Object.assign(s,{crank:b.h<1620?160:b.h<1700?165:b.h<1800?170:172.5,stem:stockStem(s),s5:2,s2:0,fore:0,pel:0,grip:'hood',base:null});if(s.model==='Aspero')s.crank=s.size<58?170:172.5;s.post=postFor(s,b.i*.883);while(s.post>60&&measure(s).knee>147)s.post-=2;if(!raw){const d=bestStem(s)-s.stem;s.stem+=d>5?10:d<-5?-10:0}return s};
 
 /* ---------- 자세 계산 (BB 원점, x 앞, y 위) ---------- */
 const third=(a,b,la,lb,side)=>{const dx=b[0]-a[0],dy=b[1]-a[1],d=max(1,min(hypot(dx,dy),la+lb-.5)),D=hypot(dx,dy)||1,t=(la*la-lb*lb+d*d)/(2*d),h=sqrt(max(0,la*la-t*t));return[a[0]+dx/D*t-side*dy/D*h,a[1]+dy/D*t+side*dx/D*h]};
@@ -258,8 +269,9 @@ const measure=s=>{const p=setupOf(s);let kM=0,km=999,hm=999,aB=0;for(let k=0;k<9
 // 몸에 맞는 스템: 그 사이즈의 표준 키 라이더가 기본 세팅에서 갖는 '팔+몸통 대비 핸들 거리'와 같아지는 길이. 후드 기준
 const MIDH={48:164,51:172.5,54:180.5,56:187,58:193,61:199};
 const reachR=s=>{const p=setupOf({...s,grip:'hood',pel:0}),b=bodyOf(s);return hypot(p.hand[0]-p.hip[0],p.hand[1]-p.hip[1])/(p.trunk+.377*b.w)};
-const refR={},bestStem=s=>{const k=s.model+s.size,r=refR[k]??=reachR(defaults({...DEF,model:s.model,size:s.size,h:MIDH[s.size]},true));let b=70,e=9;for(let v=70;v<=140;v+=5){const d=abs(reachR({...s,stem:v})-r);if(d<e){e=d;b=v}}return b};
-const stemSay=s=>{const b=bestStem(s),d=s.stem-b;return abs(d)<=5?`내 몸 기준 스템 ${b}mm와 거의 같아요.`:`내 몸 기준 스템 ${b}mm보다 ${abs(d)}mm ${d>0?'길어요':'짧아요'}.`};
+const refR={},bestStem=s=>{const k=s.model+s.size,r=refR[k]??=reachR(defaults({...DEF,model:s.model,size:s.size,h:MIDH[s.size]},true));let b=70,e=9;for(let v=70;v<=140;v+=5){const d=abs(reachR({...s,stem:v})-r);if(d<e){e=d;b=v}}const[lo,hi]=usualStem(s);return max(s.model==='Aspero'?70:80,min(lo,stockStem(s)),min(hi,130,b))};
+const stemSay=s=>{const b=bestStem(s),d=s.stem-b;return abs(d)<=5?`추천 스템 ${b}mm와 거의 같아요.`:`추천 스템 ${b}mm보다 ${abs(d)}mm ${d>0?'길어요':'짧아요'}.`};
+const stemRef=s=>{const[lo,hi]=usualStem(s),o=[['Cervélo 기본 스템',stockStem(s),stockStem(s),`${s.size}사이즈 완성차`],['같은 크기의 흔한 범위',lo,hi,s.model==='Aspero'?'그래블 자전거':'로드 자전거']];if(s.model!=='Aspero')o.push(['키로 본 평균',tallStem(s),tallStem(s),'커뮤니티 피터의 경험칙']);const p=peers(s);if(p)o.push(['비슷한 키의 라이더',p.lo,p.hi,`커뮤니티 ${p.n}명, 가운데값 ${p.mid}mm`]);o.push(['내 몸 계산값',bestStem(s),bestStem(s),'팔, 몸통, 안장, 스페이서 반영']);return o};
 // 크랭크를 바꾼 뒤 무릎 폄을 유지하는 싯포스트 길이
 const postKeep=(s,knee)=>{let b=s.post,e=99;for(let p=max(60,s.post-24);p<=min(340,s.post+24);p+=2){const d=abs(measure({...s,post:p}).knee-knee);if(d<e-.01){e=d;b=p}}return b};
 let crRef=null;
@@ -732,8 +744,8 @@ const findings=m=>{const o=[],kf=180-m.knee,ef=180-m.elbow,t=m.trunk,hood=st.gri
   t:(m.kops>20?'3시 방향에서 무릎이 페달축보다 많이 앞에 있어요. ':m.kops<-20?'3시 방향에서 무릎이 페달축보다 많이 뒤에 있어요. ':'3시 방향에서 무릎이 페달축 가까이에 있어요. ')+'이 기준(KOPS)은 널리 쓰이지만 과학적으로 검증되지는 않았습니다. 안장을 앞뒤로 옮겨도 무릎 압박력은 1~4%만 달라졌고, 뒤로 옮기면 정강뼈를 앞뒤로 미는 힘은 평소보다 19% 커졌어요. '+(st.fore<0||m.kops<-20?'동호인 34명 실험에서는 안장을 평소보다 뒤로 뺐을 때 편안함이 떨어졌으니, 더 뒤로 빼는 것은 조심하세요.':'동호인 34명 실험에서 안장을 앞으로 옮긴 자세는 평소만큼 편했고, 뒤로 뺀 자세는 덜 편했어요.')+' 무릎이 편한 쪽을 우선하세요.',e:'±20mm는 앱의 참고 범위',r:['bini13','enc','men','holl']});
  const C=st.crank;o.push({n:'크랭크 길이',v:`${C}mm`,k:m.hip<50||C>=175?1:0,
   t:(m.hip<50?`페달이 맨 위일 때 고관절이 ${round(m.hip)}°까지 접혀요. ${C>160?'한 단계 짧은 크랭크를 시도할 만합니다. ':'크랭크는 이미 짧으니 핸들을 올리는 쪽이 낫습니다. '}`:`페달이 맨 위일 때 고관절은 ${round(m.hip)}°, 무릎은 ${round(m.kneeTop)}°로 여유가 있어요. `)+(C>=175?'동호인 28명 실험에서 175mm는 165mm, 170mm보다 같은 강도에서 더 힘들게 느껴졌고, 스프린트 파워와 효율은 차이가 없었습니다. 길다고 얻는 이득이 보이지 않았어요.':C<=165?'165mm는 170mm와 비교해 스프린트 파워, 효율, 힘든 정도가 모두 비슷했습니다. 5~10mm 짧은 크랭크는 무릎과 고관절을 덜 접게 하고 골반을 앞으로 굴리기 쉽게 했어요. 숙이는 자세를 노린다면 유리한 선택입니다. 초보 14명은 145mm에서 175mm보다 더 경제적으로 탔어요.':'5mm 길거나 짧은 크랭크로 바꿔도 효율은 20.1~20.4%로 거의 같았고, 길어지면 무릎과 고관절이 1.8~3.4° 더 접혔습니다. 두 길이를 두고 고민한다면 짧은 쪽이 권고돼요. 최대 파워도 145mm와 170mm에서 비슷하게 높았습니다.'),e:'고관절 50°는 앱의 참고 기준',r:C>=175?['li25','fer17']:C<=165?['li25','reyn','burr']:['fer17','reyn','martin']});
- const bs=bestStem(st),sd=st.stem-bs,lo=lvOn();o.push({n:'스템 길이',v:`${st.stem}mm`,b:[st.stem,70,140,max(70,bs-10),min(140,bs+10)],k:abs(sd)<=10?0:lo?3:abs(sd)<30?1:2,
-  t:stemSay(st)+(abs(sd)<=10?' 10mm 안쪽 차이는 취향과 손의 편안함으로 정해도 됩니다.':lo?` ${LEVEL[lo][0]}용 추천에 맞춰 일부러 ${sd>0?'길게':'짧게'} 잡은 값이에요. ${sd>0?'팔을 멀리 뻗는 만큼 어깨와 목이 빨리 지칠 수 있습니다.':'익숙해지면 10mm씩 늘려볼 수 있습니다.'}`:sd>0?' 팔을 멀리 뻗게 되어 어깨가 더 열리고, 핸들이 멀수록 골반이 앞으로 기울고 허리도 더 굽는 것으로 측정됐습니다. 10mm씩 줄여보세요.':' 상체가 더 서고 팔 공간이 좁아집니다. 답답하면 10mm씩 늘려보세요.')+' 스템이 길면 조향이 묵직하고 짧으면 민감하게 느껴질 수 있어요.',e:'내 몸 기준값과 조향 느낌은 앱의 추정이고, 스템 길이만 따로 본 좋은 연구는 찾지 못함',r:['muyor','husb']});
+ const bs=bestStem(st),sd=st.stem-bs,lo=lvOn();o.push({n:'스템 길이',v:`${st.stem}mm`,b:[st.stem,70,140,max(70,bs-10),min(140,bs+10)],k:abs(sd)<=10?0:lo?3:abs(sd)<30||st.stem>=usualStem(st)[0]&&st.stem<=usualStem(st)[1]?1:2,
+  t:stemSay(st)+(()=>{const[a,z]=usualStem(st),q=st.stem-stockStem(st);return` ${st.size}사이즈 완성차에는 ${stockStem(st)}mm가 달려 나오고${q?` 지금은 그보다 ${abs(q)}mm ${q>0?'길어요':'짧아요'}`:' 지금과 같아요'}. 같은 크기 자전거에서 흔한 ${a}~${z}mm${st.stem<a?'보다 짧습니다':st.stem>z?'보다 깁니다':' 안에 있습니다'}.${(p=>p?` 키가 비슷한 커뮤니티 라이더 ${p.n}명은 주로 ${p.lo===p.hi?p.lo:p.lo+'~'+p.hi}mm를 썼고 가운데값은 ${p.mid}mm예요.`:'')(peers(st))}`})()+(abs(sd)<=10?' 10mm 안쪽 차이는 취향과 손의 편안함으로 정해도 됩니다.':lo?` ${LEVEL[lo][0]}용 추천에 맞춰 일부러 ${sd>0?'길게':'짧게'} 잡은 값이에요. ${sd>0?'팔을 멀리 뻗는 만큼 어깨와 목이 빨리 지칠 수 있습니다.':'익숙해지면 10mm씩 늘려볼 수 있습니다.'}`:sd>0?' 팔을 멀리 뻗게 되어 어깨가 더 열리고, 핸들이 멀수록 골반이 앞으로 기울고 허리도 더 굽는 것으로 측정됐습니다. 10mm씩 줄여보세요.':' 상체가 더 서고 팔 공간이 좁아집니다. 답답하면 10mm씩 늘려보세요.')+' 스템이 길면 조향이 묵직하고 짧으면 민감하게 느껴질 수 있어요.',e:'추천값은 제조사 기본값에서 출발한 앱의 계산이고, 조향 느낌은 피터들의 경험담. 스템 길이만 따로 본 좋은 연구는 찾지 못함',r:['muyor','husb']});
  o.push({n:'공기저항과 파워',v:`${GRIP[st.grip][0]}, 상체 ${round(t)}°`,k:3,
   t:(st.grip==='hood'?'후드를 잡은 자세예요. 빨리 달려야 할 때는 드롭을 잡는 것부터 해보세요. ':'낮게 잡은 자세예요. ')+'18명 실험에서 핸들 윗부분을 잡다가 드롭으로 옮겨도 관절별 파워에는 뚜렷한 차이가 없었고, 고관절은 더 접혔습니다. 타임트라이얼 자세에서는 상체를 12°까지 낮추면 역치 파워가 평균 16W 줄었지만 공기저항까지 따지면 가장 효율적이었어요. 짧고 빠른 구간은 낮게, 긴 라이딩은 편하게가 근거에 가깝습니다.',e:'12° 실험은 에어로바를 쓴 타임트라이얼 자세',r:['skov','faul']});
  o.push({n:'세게 탈 때 자세',v:`팔꿈치 약 ${round(ef*1.39)}° 굽힘`,k:3,
@@ -748,7 +760,9 @@ const extra=m=>{const p=planOf(m);
  $('plan').innerHTML=(p.length?p.map(x=>`<li><b>${x[0]}</b><small>${x[1]}${x[2]?` 예상 변화: ${x[2]}.`:''}</small></li>`).join('')+'<li><b>한 번에 하나만 바꾸고 두세 번 타보기</b><small>여러 곳을 함께 바꾸면 무엇이 효과였는지 알 수 없어요. 바꾸기 전 값을 꼭 적어두세요.</small></li>':'<li><b>지금 값을 적어두고 그대로 타보기</b><small>크게 손댈 곳이 없어요. 두세 번 타본 뒤 불편한 곳이 있을 때만 하나씩 바꾸세요.</small></li>');
  const lo=max(70,min(100,st.stem-20)),S=[0,10,20,30,40].map(d=>{const s={...st,stem:lo+d};return{id:lo+d,m:measure(s)}}),i=S.findIndex(c=>c.id===st.stem),n=S[i+1]||S[i-1],df=k=>abs(n.m[k]-S[i].m[k]).toFixed(1);
  $('stL').textContent=`${stemSay(st)} 지금 자세에서 스템 10mm는 상체 ${df('trunk')}°, 어깨 ${df('shoulder')}°, 손까지 거리 ${df('reach')}mm를 바꿉니다. 상체 각도보다 팔을 뻗는 정도가 더 크게 달라져요.`;
- cmp('stT',S,st.stem,[['스템 (mm)',c=>c.id],['내 몸 기준과 차이',c=>sg(c.id-bestStem(st),0)],['손까지 거리',c=>round(c.m.reach)],['상체',c=>c.m.trunk.toFixed(1)+'°'],['어깨',c=>c.m.shoulder.toFixed(1)+'°'],['팔꿈치 굽힘',c=>(180-c.m.elbow).toFixed(1)+'°'],['고관절 최소',c=>c.m.hip.toFixed(1)+'°']]);
+ $('stP').textContent=st.model==='Aspero'?'커뮤니티 라이더 자료는 로드 자전거만 모아서 Áspero-5에는 보여주지 않습니다.':(peers(st)?'비슷한 키의 라이더는 키 차이 4cm 이내이고, 범위는 그중 가운데 절반이에요.':'키가 비슷한 커뮤니티 사례가 5명보다 적어 보여주지 않습니다.')+' TrainerRoad, CycleChat, 클리앙, ForoMTB의 공개 글에서 키와 스템을 함께 적은 로드 라이더 30명을 모았습니다. 프레임과 자세가 제각각이고 표본이 작아 참고용이며, 추천값 계산에는 넣지 않았어요.';
+ $('stR').innerHTML='<tr><th>기준</th><th>길이</th><th>지금과 차이</th></tr>'+stemRef(st).map(([n,a,z,w])=>`<tr><th scope="row" style="text-align:left">${n}<small>${w}</small></th><td>${a===z?a:a+'~'+z}mm</td><td class="${st.stem>=a-5&&st.stem<=z+5?'on':''}">${st.stem<a?'−'+(a-st.stem)+'mm':st.stem>z?'+'+(st.stem-z)+'mm':a===z?'같음':'범위 안'}</td></tr>`).join('');
+ cmp('stT',S,st.stem,[['스템 (mm)',c=>c.id],['추천과 차이',c=>sg(c.id-bestStem(st),0)],['손까지 거리',c=>round(c.m.reach)],['상체',c=>c.m.trunk.toFixed(1)+'°'],['어깨',c=>c.m.shoulder.toFixed(1)+'°'],['팔꿈치 굽힘',c=>(180-c.m.elbow).toFixed(1)+'°'],['고관절 최소',c=>c.m.hip.toFixed(1)+'°']]);
  const L=[160,162.5,165,167.5,170,172.5,175],z=max(0,min(2,L.indexOf(st.crank)-2)),K=L.slice(z,z+5).map(v=>{const s={...st,crank:v},q=v===st.crank?st.post:postKeep(s,m.knee);return{id:v,d:q-st.post,m:measure({...s,post:q})}});
  $('crL').textContent=`안장을 표의 값만큼 함께 옮겨 무릎 폄을 지금과 같게 맞춘 결과예요. ${crankSay(st)} 페달 속도를 같게 유지하려면 크랭크가 짧을수록 더 빨리 돌리면 됩니다.`;
  cmp('crT',K,st.crank,[['크랭크 (mm)',c=>c.id],['안장 높이 (mm)',c=>c.d?sg(c.d,0):'그대로'],['무릎 최대 굽힘',c=>c.m.kneeTop.toFixed(1)+'°'],['고관절 최소',c=>c.m.hip.toFixed(1)+'°'],['상체',c=>c.m.trunk.toFixed(1)+'°'],['같은 페달 속도 (rpm)',c=>round(st.rpm*st.crank/c.id)]]);
@@ -774,7 +788,7 @@ $('rHome').onclick=()=>{st.rep=false;$('edit').onclick()};
 $('rCopy').onclick=async()=>{const F=findings(M),s=['Cervelo fitter 결과',...sheetOf(M).map(x=>x.join(': ')),'',...F.map(f=>`${f.n}: ${f.v} (${KS[f.k]})`),'',stemSay(st),...planOf(M).map((x,i)=>`${i+1}. ${x[0]}`)].join('\n');try{await navigator.clipboard.writeText(s);$('rCopy').textContent='복사했어요'}catch{$('rCopy').textContent='복사하지 못했어요'}};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({st}));
 hot?.ready?hot.ready(start):start(hot?.data??{});
-window.__fit={findings,bestStem,change,planOf,cam,paint,measure,defaults,DEF,get st(){return st}};
+window.__fit={findings,peers,RIDERS,bestStem,stemRef,change,planOf,cam,paint,measure,defaults,DEF,get st(){return st}};
 }
 </script>
 </body></html>
