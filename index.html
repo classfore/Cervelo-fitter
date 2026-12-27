@@ -120,6 +120,11 @@ details p{margin-top:10px;font-size:14px;color:var(--mute)}
 .f em.k0{color:var(--ok)}.f em.k1{color:var(--warn)}.f em.k2{color:var(--bad)}.f em.k3{color:var(--mute)}
 .f>b{font-size:34px;line-height:1.1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .f p{font-size:15px}.f small{font-size:13px}.f .bar{margin:2px 0}
+.lead{font-size:15px;color:var(--mute);margin:6px 0 12px;word-break:keep-all}
+.cmp{width:100%;table-layout:fixed;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}.cmp th,.cmp td{padding:9px 2px;border-top:1px solid var(--line);text-align:center;font-weight:500}.cmp tr:first-child>*{border-top:0;font-weight:700}.cmp th:first-child{width:28%;text-align:left;color:var(--mute);word-break:keep-all}.cmp .on{background:color-mix(in srgb,var(--acc) 13%,transparent);color:var(--acc);font-weight:700}
+#plan{padding-left:1.3em;display:grid;gap:12px;font-size:16px}#plan small{display:block}
+.sg{border-top:1px solid var(--line);padding:12px 0;display:grid;grid-template-columns:130px 1fr;gap:4px 16px;font-size:15px}.sg b span{display:block;font-weight:500;font-size:13px;color:var(--mute)}
+@media(max-width:600px){.cmp{font-size:13px}.sg{grid-template-columns:1fr}}
 #refs{padding-left:1.4em;margin:12px 0 0;font-size:14px;display:grid;gap:8px;color:var(--mute)}
 @media(max-width:879px){
 #fit{display:block}
@@ -171,7 +176,7 @@ details p{margin-top:10px;font-size:14px;color:var(--mute)}
     <details class="card"><summary>계산 기준과 한계</summary>
       <p>프레임 수치는 Cervélo 공식 지오메트리 표(<a href="https://www.cervelo.com/collections/s5">S5</a>, <a href="https://www.cervelo.com/collections/r5">R5</a>, <a href="https://www.cervelo.com/collections/soloist">Soloist</a>, <a href="https://www.cephas.kr/goods/goods.view.php?gidx=6605">Áspero-5 2026년형</a>, 2026년 12월 확인)입니다. 프레임 윤곽은 네 모델 모두 공식 측면 사진에서 잰 좌표를 따랐고, 다른 사이즈는 지오메트리에 맞춰 늘리거나 줄였습니다.</p>
       <p>스템 각도(S5 −3°, 나머지 −6°), 핸들바 리치 80mm, S5 싯포스트 기울기는 추정값입니다. 스템 70~140mm는 시뮬레이션 범위라 일체형 콕핏에 실제로 없는 길이도 있습니다. 스페이서는 S5 공식 한도인 30mm를 네 모델에 똑같이 적용했습니다.</p>
-      <p>빈 치수는 인심 = 키의 46.5%, 윙스팬 = 키로 채웁니다. 안장 높이는 인심 × 0.883에서 출발하고, 그 높이에서 무릎이 147°보다 더 펴지면 그만큼 낮춥니다. 수준별 추천은 무릎과 상체 각도 목표(초보자 142°와 50°, 동호인 145°와 45°, 선수 148°와 34°)에 가까운 조합이고, 이 목표는 추정값입니다. 팔꿈치는 핸들이 멀거나 낮으면 펴지고 가까우면 굽는다고 가정했습니다. 골반은 안장에 닿는 점을 축으로 구르고, 중립에서 1° 앞으로 굴릴 때 팔꿈치가 0.8° 더 굽는다고 가정했습니다. 핸들이 낮아지면 숙인 각도의 60%는 골반이, 나머지는 허리가 맡습니다. 이 비율과 골반, 허리의 권장 범위는 측정값이 아닌 추정값입니다. 관절 각도는 평균 신체 비율로 만든 2D 모델 값이며 유연성, 클릿, 안장 모양은 반영하지 않습니다.</p>
+      <p>빈 치수는 인심 = 키의 46.5%, 윙스팬 = 키로 채웁니다. 안장 높이는 인심 × 0.883에서 출발하고, 그 높이에서 무릎이 147°보다 더 펴지면 그만큼 낮춥니다. 수준별 추천은 무릎과 상체 각도 목표(초보자 142°와 50°, 동호인 145°와 45°, 선수 148°와 34°)에 가까운 조합이고, 이 목표는 추정값입니다. 내 몸 기준 스템은 그 사이즈에 맞는 키의 라이더가 기본 세팅에서 갖는 핸들 거리를 팔과 몸통 길이에 맞춰 옮긴 추정값입니다. 스템 10mm는 상체를 0.5° 안팎, 어깨를 1.5° 안팎 바꿉니다. 안장이 그대로라 손만 앞으로 가기 때문입니다. 팔꿈치는 핸들이 멀거나 낮으면 펴지고 가까우면 굽는다고 가정했습니다. 골반은 안장에 닿는 점을 축으로 구르고, 중립에서 1° 앞으로 굴릴 때 팔꿈치가 0.8° 더 굽는다고 가정했습니다. 핸들이 낮아지면 숙인 각도의 60%는 골반이, 나머지는 허리가 맡습니다. 이 비율과 골반, 허리의 권장 범위는 측정값이 아닌 추정값입니다. 관절 각도는 평균 신체 비율로 만든 2D 모델 값이며 유연성, 클릿, 안장 모양은 반영하지 않습니다.</p>
       <p>Cervélo와 무관한 비공식 도구입니다. 통증이 있거나 실제로 세팅을 바꿀 때는 피터와 확인하세요.</p>
     </details>
     <div id="end"><button class="go" id="done" type="button">피팅 완료하고 리포트 보기</button></div>
@@ -182,9 +187,13 @@ details p{margin-top:10px;font-size:14px;color:var(--mute)}
   <header><h1 id="rT" tabindex="-1" style="outline:0"></h1><p id="rS"></p></header>
   <canvas id="rc" role="img" aria-label="완성한 피팅 자세"></canvas>
   <section class="card"><h2 style="margin-bottom:16px">최종 피팅값</h2><dl id="sheet"></dl></section>
+  <section class="card"><h2 style="margin-bottom:8px">이 순서로 바꿔보세요</h2><ol id="plan"></ol></section>
   <section id="finds" aria-label="논문 기반 피드백"></section>
-  <section class="card"><h2>참고한 논문</h2><ol id="refs"></ol></section>
-  <small>평균 신체 비율로 만든 2D 모델의 값을 논문과 비교한 결과라 실제로 잰 각도와 다를 수 있습니다. 인용한 연구는 대부분 참가자가 8~50명이고 숙련된 사이클리스트가 많습니다. 의학적 진단이 아니니 통증이 있으면 피터나 의료진과 상의하세요.</small>
+  <section class="card"><h2>스템을 10mm씩 바꾸면</h2><p class="lead" id="stL"></p><table class="cmp" id="stT"></table></section>
+  <section class="card"><h2>크랭크 길이를 바꾸면</h2><p class="lead" id="crL"></p><table class="cmp" id="crT"></table></section>
+  <section class="card"><h2>타다가 이런 신호가 오면</h2><p class="lead">피팅을 받으러 온 사이클리스트 1,505명이 말한 불편 가운데 많은 순서예요. 먼저 살펴볼 곳은 지금 세팅에 맞춰 골랐습니다.</p><div id="sig"></div></section>
+  <section class="card"><h2>참고한 논문</h2><p class="lead">자전거 자세 연구는 아직 근거가 약한 편이에요. 2024년 체계적 고찰은 47편을 분석했는데 품질이 '좋음'인 연구가 없었고, 크랭크 길이와 핸들 높이에는 뚜렷한 권고가 없다고 정리했습니다. 반면 동호인 162명을 무작위로 나눈 실험에서는 3D 피팅을 받은 쪽이 자세 안내문만 받은 쪽보다 통증, 피로, 편안함이 더 좋아졌어요.</p><ol id="refs"></ol></section>
+  <small>평균 신체 비율로 만든 2D 모델의 값을 논문과 비교한 결과라 실제로 잰 각도와 다를 수 있습니다. 인용한 연구는 대부분 참가자가 10~50명이고 숙련된 사이클리스트가 많습니다. 의학적 진단이 아니니 통증이 있으면 피터나 의료진과 상의하세요.</small>
   <div class="acts"><button class="go" id="rBack" type="button">다시 조절하기</button><button id="rCopy" type="button" style="min-height:54px;padding:0 26px">결과 복사</button><button id="rHome" type="button" style="min-height:54px;padding:0 26px">처음 화면</button></div>
 </main>
 
@@ -218,7 +227,7 @@ const seatAxis=g=>{const a=g.sta*R;if(!g.sh)return{c:[-g.st*cos(a),g.st*sin(a)],
  const b=79*R,y=g.st*sin(a),p=[-g.sh*cos(a),g.sh*sin(a)];return{c:[p[0]+(p[1]-y)/Math.tan(b),y],d:[-cos(b),sin(b)]}};
 const postFor=(s,target)=>{const g=geo(s.model,s.size),x=seatAxis(g);let best=60,e=1e9;for(let p=60;p<=340;p+=2){const q=hypot(x.c[0]+x.d[0]*p,x.c[1]+x.d[1]*p);if(abs(q-target)<e){e=abs(q-target);best=p}}return best};
 const saddleH=s=>{const x=seatAxis(geo(s.model,s.size));return hypot(x.c[0]+x.d[0]*s.post,x.c[1]+x.d[1]*s.post)};
-const defaults=s=>{const b=bodyOf(s);Object.assign(s,{crank:b.h<1620?160:b.h<1700?165:b.h<1800?170:172.5,stem:(s.model==='Aspero'?{48:70,51:80,54:90,56:100,58:110,61:120}:{48:80,51:90,54:100,56:110,58:110,61:120})[s.size],s5:2,s2:0,fore:0,pel:0,grip:'hood',base:null});if(s.model==='Aspero')s.crank=s.size<58?170:172.5;s.post=postFor(s,b.i*.883);while(s.post>60&&measure(s).knee>147)s.post-=2;return s};
+const defaults=(s,raw)=>{const b=bodyOf(s);Object.assign(s,{crank:b.h<1620?160:b.h<1700?165:b.h<1800?170:172.5,stem:(s.model==='Aspero'?{48:70,51:80,54:90,56:100,58:110,61:120}:{48:80,51:90,54:100,56:110,58:110,61:120})[s.size],s5:2,s2:0,fore:0,pel:0,grip:'hood',base:null});if(s.model==='Aspero')s.crank=s.size<58?170:172.5;s.post=postFor(s,b.i*.883);while(s.post>60&&measure(s).knee>147)s.post-=2;if(!raw)s.stem=max(70,s.stem-10,min(s.stem+10,round(bestStem(s)/10)*10));return s};
 
 /* ---------- 자세 계산 (BB 원점, x 앞, y 위) ---------- */
 const third=(a,b,la,lb,side)=>{const dx=b[0]-a[0],dy=b[1]-a[1],d=max(1,min(hypot(dx,dy),la+lb-.5)),D=hypot(dx,dy)||1,t=(la*la-lb*lb+d*d)/(2*d),h=sqrt(max(0,la*la-t*t));return[a[0]+dx/D*t-side*dy/D*h,a[1]+dy/D*t+side*dx/D*h]};
@@ -246,6 +255,16 @@ const measure=s=>{const p=setupOf(s);let kM=0,km=999,hm=999,aB=0;for(let k=0;k<9
  const l3=legAt(p,PI/2),m={knee:kM,kneeTop:km,hip:hm,trunk:trunkA(p),pelvis:p.pelA,flex:p.flex,hipX:p.hip[0],shoulder:angle(p.hip,p.shd,p.elb),elbow:angle(p.shd,p.elb,p.hand),ankle:aB,kops:l3.knee[0]+20-l3.ped[0],drop:p.sad[1]-p.B[1],reach:p.hand[0]-p.sad[0],sh:hypot(...p.sad)};
  const c=v=>max(0,min(1,v));m.agg=round(100*(.62*c((56-m.trunk)/38)+.2*c((m.drop+20)/150)+.18*c((78-m.hip)/36)));return m};
 
+// 몸에 맞는 스템: 그 사이즈의 표준 키 라이더가 기본 세팅에서 갖는 '팔+몸통 대비 핸들 거리'와 같아지는 길이. 후드 기준
+const MIDH={48:164,51:172.5,54:180.5,56:187,58:193,61:199};
+const reachR=s=>{const p=setupOf({...s,grip:'hood',pel:0}),b=bodyOf(s);return hypot(p.hand[0]-p.hip[0],p.hand[1]-p.hip[1])/(p.trunk+.377*b.w)};
+const refR={},bestStem=s=>{const k=s.model+s.size,r=refR[k]??=reachR(defaults({...DEF,model:s.model,size:s.size,h:MIDH[s.size]},true));let b=70,e=9;for(let v=70;v<=140;v+=5){const d=abs(reachR({...s,stem:v})-r);if(d<e){e=d;b=v}}return b};
+const stemSay=s=>{const b=bestStem(s),d=s.stem-b;return abs(d)<=5?`내 몸 기준 스템 ${b}mm와 거의 같아요.`:`내 몸 기준 스템 ${b}mm보다 ${abs(d)}mm ${d>0?'길어요':'짧아요'}.`};
+// 크랭크를 바꾼 뒤 무릎 폄을 유지하는 싯포스트 길이
+const postKeep=(s,knee)=>{let b=s.post,e=99;for(let p=max(60,s.post-24);p<=min(340,s.post+24);p+=2){const d=abs(measure({...s,post:p}).knee-knee);if(d<e-.01){e=d;b=p}}return b};
+let crRef=null;
+const lvOn=()=>{const L=levels();return Object.keys(L).find(k=>Object.keys(L[k].v).every(x=>st[x]===L[k].v[x]))};
+
 /* ---------- 판정과 멘트 ---------- */
 const LV=[[18,'산책',['바구니만 달면 완벽해요. 한강 가시죠?','허리가 이렇게 꼿꼿하면 풍경은 다 보이겠네요.','이 정도면 자전거가 아니라 소파예요.']],
 [34,'편안',['그란폰도 완주하고도 웃을 수 있는 자세예요.','편안하네요. 카페까지 80km도 거뜬합니다.','목도 허리도 불만 없는 세팅이에요.']],
@@ -262,26 +281,26 @@ hip:['고관절 최소',30,100,50,80,'골반이 막혀요','많이 열려 있어
 trunk:['상체 기울기',10,75,34,52,'매우 낮은 상체','꽤 서 있는 상체'],
 pelvis:['골반 각도',30,90,44,66,'골반을 많이 숙였어요','골반이 서 있어요'],
 flex:['허리 굽음',-20,60,0,30,'허리가 꺾이듯 펴져요','허리가 많이 말렸어요'],
-shoulder:['어깨',50,125,72,98,'핸들이 가까워요','핸들이 멀어요'],
+shoulder:['어깨',50,125,65,95,'핸들이 가까워요','핸들이 멀어요'],
 elbow:['팔꿈치',90,180,145,168,'많이 굽힌 에어로 자세','팔이 잠겼어요'],
 ankle:['발목 (다리 폈을 때)',65,135,85,115,'뒤꿈치가 처져요','까치발이에요'],
 kops:['무릎과 페달축 (3시)',-70,70,-20,20,'무릎이 페달 뒤에 있어요','무릎이 페달 앞에 있어요']};
 const spTot=s=>s.s5*5+s.s2*2;
-const LIM={crank:[160,172.5],stem:[70,140],s5:[0,6],s2:[0,15],fore:[-40,40],post:[60,340],pel:[-16,20]};
+const LIM={crank:[160,175],stem:[70,140],s5:[0,6],s2:[0,15],fore:[-40,40],post:[60,340],pel:[-16,20]};
 const legal=s=>Object.keys(LIM).every(k=>s[k]>=LIM[k][0]&&s[k]<=LIM[k][1])&&spTot(s)<=30;
 const search=(k,d,ok)=>{const t={...st};for(let n=1;n<60;n++){t[k]+=d;if(!legal(t))return n>1?{[k]:t[k]-d}:null;if(ok(measure(t)))return{[k]:t[k]}}return null};
 const tipsOf=m=>{const o=[];const add=(t,f,b)=>{if(f)o.push([t,f,b(f)])};
+ if(crRef&&crRef.crank!==st.crank){const p=postKeep(st,crRef.knee),d=p-st.post;if(d&&legal({...st,post:p}))add(`크랭크가 ${abs(st.crank-crRef.crank)}mm ${st.crank<crRef.crank?'짧아져 다리가 덜 펴져요':'길어져 다리가 더 펴져요'}. 안장을 함께 옮기면 무릎 각도가 그대로예요.`,{post:p},()=>`안장 ${abs(d)}mm ${d>0?'올리기':'내리기'}`)}
  if(m.knee>150)add('무릎이 너무 펴져요. 골반이 흔들리고 오금이 당길 수 있어요.',search('post',-2,x=>x.knee<=146),f=>`안장 ${st.post-f.post}mm 내리기`);
  if(m.knee<138)add('무릎이 덜 펴져 앞무릎에 부담이 쌓여요.',search('post',2,x=>x.knee>=143),f=>`안장 ${f.post-st.post}mm 올리기`);
  if(m.kops>20)add('무릎이 페달축보다 많이 앞서 있어요.',search('fore',-5,x=>x.kops<=10),f=>`안장 ${st.fore-f.fore}mm 뒤로`);
  if(m.kops<-20)add('무릎이 페달축보다 많이 뒤에 있어요.',search('fore',5,x=>x.kops>=-10),f=>`안장 ${f.fore-st.fore}mm 앞으로`);
- if(m.shoulder>98)add('팔을 멀리 뻗고 있어요. 어깨와 목이 먼저 지칩니다.',search('stem',-10,x=>x.shoulder<=95),f=>`스템 ${f.stem}mm로`);
- if(m.shoulder<72&&st.grip!=='aero')add('핸들이 가까워 상체가 답답해요.',(f=>f&&{stem:min(f.stem,st.stem+20)})(search('stem',10,x=>x.shoulder>=75)),f=>`스템 ${f.stem}mm로`);
+ {const b=bestStem(st),d=st.stem-b,to=round((b+(d>0?.1:-.1))/10)*10;if(abs(d)>=15&&to!==st.stem&&!lvOn())add(d>0?`스템이 몸에 비해 ${d}mm 길어요. 팔을 멀리 뻗게 됩니다.`:`스템이 몸에 비해 ${-d}mm 짧아요. 상체가 답답할 수 있어요.`,{stem:to},f=>`스템 ${f.stem}mm로`)}
  if(m.hip<50)add('페달이 맨 위에 올 때 고관절이 많이 접혀요. 짧은 크랭크가 도움이 됩니다.',search('crank',-2.5,x=>x.hip>=53),f=>`크랭크 ${f.crank}mm로`);
  if(m.hip<50&&st.pel>0&&st.crank===160)add('골반을 앞으로 굴린 만큼 고관절이 접혀요.',search('pel',-2,x=>x.hip>=50),f=>`골반 ${st.pel-f.pel}° 덜 굴리기`);
  if(m.flex>30)m.hip>=60&&st.pel<20?add('허리가 많이 말려 있어요. 골반을 앞으로 굴리면 등이 펴져요.',search('pel',2,x=>x.flex<=26),f=>`골반 앞으로 ${f.pel-st.pel}°`):add('허리가 많이 말려 있어요. 핸들을 올리면 부담이 줄어요.',search('s5',1,x=>x.flex<=28),f=>`5mm 스페이서 ${f.s5-st.s5}개 넣기`);
  if(m.flex<0)add('골반을 너무 굴려 허리가 꺾여요.',search('pel',-2,x=>x.flex>=2),f=>`골반 ${st.pel-f.pel}° 덜 굴리기`);
- if(m.agg>=66)add('상체가 많이 낮아요. 핸들을 조금 올리면 오래 버틸 수 있어요.',search('s5',1,x=>x.agg<60),f=>`5mm 스페이서 ${f.s5-st.s5}개 넣기`);
+ if(m.agg>=66&&lvOn()!=='pro')add('상체가 많이 낮아요. 핸들을 조금 올리면 오래 버틸 수 있어요.',search('s5',1,x=>x.agg<60),f=>`5mm 스페이서 ${f.s5-st.s5}개 넣기`);
  return o.slice(0,3)};
 
 /* ---------- 그리기 ---------- */
@@ -562,7 +581,7 @@ const scene=(k,top,bot,full)=>{const z0=sized(k,2.2e6*slow);if(!z0)return;const{
   const o=[-150,0],A=add(p.ax.c,o),B=add(add(p.ax.c,p.ax.d,st.post),o);line(c,[A,B],4,'#fff');for(const q of[A,B])line(c,[add(q,[-16,0]),add(q,[16,0])],4,'#fff');
   c.setTransform(1,0,0,1,0,0);const fs=max(12.5,min(15,W/d/50))*d;c.font=`600 ${fs}px -apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif`;c.textAlign='center';c.textBaseline='middle';const z=s0/d;
   const tag=(id,q,dx,dy,t)=>{if(only&&!only.includes(id))return;const w=c.measureText(t).width+fs*1.3,h=fs*1.85;let x=ox+q[0]*s+dx*d,y=oy-q[1]*s+dy*d;x=max(w/2+6*d,min(W-w/2-6*d,x));y=max(h/2+4*d,y);c.fillStyle='rgba(22,24,28,.78)';c.beginPath();c.roundRect(x-w/2,y-h/2,w,h,h/2);c.fill();c.fillStyle='#fff';c.fillText(t,x,y+d*.5)};
-  tag('knee',l.knee,150*z+34,-20*z,`무릎 ${round(a.knee)}°`);tag('hip',p.hip,-210*z-26,30*z+6,`고관절 ${round(a.hip)}°`);tag('trunk',mix(p.hip,p.shd,.5),-150*z-26,-165*z-10,`상체 ${round(M.trunk)}°`);tag('pel',p.wst,-175*z-26,20*z-4,`골반 ${round(M.pelvis)}°`);tag('shd',p.shd,60*z+34,125*z,`어깨 ${round(M.shoulder)}°`);tag('elb',p.elb,100*z+80,50*z+6,`팔꿈치 ${round(M.elbow)}°`);tag('ank',l.ank,-160*z-26,10*z,`발목 ${round(a.ankle)}°`);tag('post',mix(A,B,.5),-70*z-26,50*z+10,`${st.post}mm`)}
+  tag('knee',l.knee,150*z+34,-20*z,`무릎 ${round(a.knee)}°`);tag('hip',p.hip,-210*z-26,30*z+6,`고관절 ${round(a.hip)}°`);tag('trunk',mix(p.hip,p.shd,.5),-150*z-26,-165*z-10,`상체 ${M.trunk.toFixed(1)}°`);tag('pel',p.wst,-175*z-26,20*z-4,`골반 ${M.pelvis.toFixed(1)}°`);tag('shd',p.shd,60*z+34,125*z,`어깨 ${M.shoulder.toFixed(1)}°`);tag('elb',p.elb,100*z+80,50*z+6,`팔꿈치 ${M.elbow.toFixed(1)}°`);tag('ank',l.ank,-160*z-26,10*z,`발목 ${round(a.ankle)}°`);tag('post',mix(A,B,.5),-70*z-26,50*z+10,`${st.post}mm`)}
 };
 const paint=()=>{if(P)scene(cv,$('hud').offsetHeight-14,$('play').offsetHeight+4,true)};
 
@@ -590,8 +609,11 @@ const ui=()=>{P=pose(st);seen();PB=st.base?pose({...st,...st.base}):null;M=measu
 const CT=[['stem','스템',10],['s5','5mm 스페이서',1],['s2','2mm 스페이서',1],['post','싯포스트 노출',2],['fore','안장 앞뒤',5],['crank','크랭크',2.5],['pel','골반 굴리기',2]];
 const FN={crank:['크랭크',v=>v+'mm'],stem:['스템',v=>v+'mm'],fore:['안장',foreT],post:['싯포스트',v=>v+'mm'],s5:['5mm 스페이서',v=>v+'개'],s2:['2mm 스페이서',v=>v+'개'],pel:['골반',v=>pelT(v)],grip:['손 위치',v=>GRIP[v][0]],model:['모델',NM],size:['사이즈',v=>v]};
 const change=(d,quiet)=>{const n={...st,...d};if(!legal(n)){ui();return}if(Object.keys(d).every(k=>st[k]===d[k]))return;const a=measure(st);hist.push(JSON.stringify(st));if(hist.length>80)hist.shift();const old=st;st=n;say++;sizeSay='size' in d||'model' in d;pelSay='pel' in d;const b=measure(st),lv=x=>LV.findIndex(l=>x.agg<l[0]);if(lv(a)!==lv(b))say=0;
- const k=Object.keys(d).filter(k=>FN[k]&&old[k]!==st[k])[0];focusOn(k);ghost(k,old);const ds=['knee','hip','trunk','flex','shoulder'].map(x=>[RG[x][0],b[x]-a[x]]).filter(x=>abs(x[1])>=.05).sort((x,y)=>abs(y[1])-abs(x[1])).slice(0,3).map(x=>`${x[0]} ${sg(x[1])}°`);
- note=k?`${FN[k][0]} ${FN[k][1](old[k])} → ${FN[k][1](st[k])}. ${ds.length?ds.join(', '):'각도 변화는 거의 없어요'}, 공격성 ${sg(b.agg-a.agg,0)}.`:'';ui()};
+ const k=Object.keys(d).filter(k=>FN[k]&&old[k]!==st[k])[0];if('post'in d||'model'in d||'size'in d)crRef=null;else if('crank'in d&&!crRef)crRef={crank:old.crank,knee:a.knee};if(crRef&&crRef.crank===st.crank)crRef=null;
+ focusOn(k);ghost(k,old);const ds=({stem:['trunk','shoulder','elbow'],crank:['knee','kneeTop','hip']}[k]||['knee','hip','trunk','flex','shoulder']).map(x=>[RG[x][0],b[x]-a[x]]).filter(x=>abs(x[1])>=.05).sort((x,y)=>abs(y[1])-abs(x[1])).slice(0,3).map(x=>`${x[0]} ${sg(x[1])}°`);
+ note=k?`${FN[k][0]} ${FN[k][1](old[k])} → ${FN[k][1](st[k])}. ${ds.length?ds.join(', '):'각도 변화는 거의 없어요'}, 공격성 ${sg(b.agg-a.agg,0)}.${k==='stem'?` 손까지 거리 ${sg(b.reach-a.reach,0)}mm. ${stemSay(st)}`:k==='crank'?` ${crankSay(st)}`:''}`:'';ui()};
+const pedV=(c,r)=>2*PI*c/1000*r/60;
+const crankSay=s=>`${s.rpm}rpm에서 페달 속도는 초속 ${pedV(s.crank,s.rpm).toFixed(2)}m예요. ${s.crank>=175?'175mm는 165, 170mm보다 더 힘들게 느껴졌다는 실험이 있어요.':s.crank<=165?'짧은 크랭크는 무릎과 고관절을 덜 접게 해줘요.':'이 길이 근처에서는 몇 mm 차이로 파워가 달라지지 않았어요.'}`;
 // 프레임을 바꿔도 안장 높이는 유지
 const swap=d=>{const h=saddleH(st),n={...st,...d};change({...d,post:postFor(n,h)})};
 
@@ -635,15 +657,15 @@ $('ctl').innerHTML=CT.map(([k,n,d])=>`<div class="r"><div><span>${n}</span><outp
 $('bikes').onclick=e=>{const b=e.target.closest('button');if(b&&b.value!==st.model){st.model=b.value;setupUI()}};
 $('sizes').onclick=e=>{const b=e.target.closest('button');if(b){auto=false;st.pick=true;st.size=+b.value;setupUI();$('sizes').querySelector('[aria-pressed=true]').focus()}};
 $('form').oninput=()=>{auto=true;st.pick=false;setupUI()};
-$('form').onsubmit=e=>{e.preventDefault();if($('start').disabled)return;defaults(st);sizeSay=true;st.on=true;hist=[];note='';show();scrollTo(0,0)};
+$('form').onsubmit=e=>{e.preventDefault();if($('start').disabled)return;defaults(st);crRef=null;sizeSay=true;st.on=true;hist=[];note='';show();scrollTo(0,0)};
 $('edit').onclick=()=>{back=JSON.stringify(st);st.on=false;auto=false;$('cont').hidden=false;show();scrollTo(0,0)};
 $('cont').onclick=()=>{st=JSON.parse(back);show();scrollTo(0,0)};
 $('mSel').onchange=e=>swap({model:e.target.value});$('sSel').onchange=e=>swap({size:+e.target.value,pick:true});
 $('grip').onchange=e=>change({grip:e.target.value});
 for(const[k]of CT)$(k).oninput=e=>change({[k]:+e.target.value});
 document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>change({[b.dataset.k]:st[b.dataset.k]+ +b.dataset.d}));
-$('undo').onclick=()=>{if(hist.length){st={...st,...JSON.parse(hist.pop())};note='한 단계 되돌렸어요.';ui()}};
-$('reset').onclick=()=>{hist.push(JSON.stringify(st));defaults(st);note='처음 추천값으로 돌아왔어요.';ui()};
+$('undo').onclick=()=>{crRef=null;if(hist.length){st={...st,...JSON.parse(hist.pop())};note='한 단계 되돌렸어요.';ui()}};
+$('reset').onclick=()=>{crRef=null;hist.push(JSON.stringify(st));defaults(st);note='처음 추천값으로 돌아왔어요.';ui()};
 $('base').onclick=()=>{const{model,size,crank,stem,s5,s2,fore,post,pel,grip}=st;st.base=st.base?null:{model,size,crank,stem,s5,s2,fore,post,pel,grip};note=st.base?'지금 자세를 빨간 점선으로 고정했어요. 이제 조절하면 차이가 보입니다.':'';ui()};
 const pp=v=>{playing=v;$('pp').textContent=v?'정지':'재생';if(!v&&P)paint()};
 $('pp').onclick=()=>pp(!playing);$('p3').onclick=()=>{phase=PI/2;pp(false)};$('p6').onclick=()=>{phase=PI;pp(false)};
@@ -676,40 +698,83 @@ streis:['Streisfeld GM, et al. Relationship between body positioning, muscle act
 muyor:['Muyor JM. The influence of handlebar-hands position on spinal posture in professional cyclists. J Back Musculoskelet Rehabil. 2015','측정, 28명','25061036'],
 bini13:['Bini RR, et al. Effects of moving forward or backward on the saddle on knee joint forces during cycling. Phys Ther Sport. 2013','실험, 21명','23312729'],
 martin:['Martin JC, Spirduso WW. Determinants of maximal cycling power: crank length, pedaling rate and pedal speed. Eur J Appl Physiol. 2001','실험, 16명','11417428'],
-barratt:['Barratt PR, et al. Effects of pedal speed and crank length on pedaling mechanics during submaximal cycling. Med Sci Sports Exerc. 2016','실험, 15명','26559455']};
+barratt:['Barratt PR, et al. Effects of pedal speed and crank length on pedaling mechanics during submaximal cycling. Med Sci Sports Exerc. 2016','실험, 15명','26559455'],
+li25:['Li J, et al. Effects of crank length on cycling efficiency, sprint performance, and perceived fatigue in high-level amateur road cyclists. J Exerc Sci Fit. 2025','무작위 교차 실험, 28명','40342376'],
+reyn:['Reynolds S, et al. The impact of minor crank length adjustments on lower body cycling kinematics. Sports Biomech. 2026','실험, 14명','40464620'],
+fer17:['Ferrer-Roca V, et al. Acute effects of small changes in crank length on gross efficiency and pedalling technique during submaximal cycling. J Sports Sci. 2017','실험, 12명','27484153'],
+burr:['Burrus BM, et al. Cycling with short crank lengths improved economy in novices. Int J Exerc Sci. 2021','실험, 초보 14명','35096228'],
+husb:['Husband SP, et al. Cycling position optimisation: a systematic review. J Sports Sci. 2024','체계적 고찰, 47편','39285616'],
+scoz:['Dias Scoz R, et al. Effectiveness of a 3D bikefitting method in riding pain, fatigue, and comfort. Sports Biomech. 2025','무작위 대조 실험, 162명','36408812'],
+barr:['Barrajón C, et al. Effects of bike-fitting on lower back pain in cyclists: a systematic review. Cureus. 2026','체계적 고찰, 3편','41705012'],
+enc:['Encarnación-Martínez A, et al. Changes in saddle setback and intensity affect comfort and lower limb kinematics in recreational cyclists. Sci Rep. 2025','실험, 34명','40628903'],
+men:['Menard M, et al. Influence of saddle setback on knee joint forces in cycling. Sports Biomech. 2020','실험, 10명','29920153'],
+bini22:['Bini R, Priego-Quesada J. Methods to determine saddle height in cycling and implications of changes in saddle height: a systematic review. J Sports Sci. 2022','체계적 고찰, 41편','34706617'],
+bing:['Bing F, et al. The effects of saddle height and power output on lower-limb muscles and joints during cycling. BMC Sports Sci Med Rehabil. 2026','실험, 25명','42260618'],
+skov:['Skovereng K, et al. On the effect of changing handgrip position on joint specific power and cycling kinematics. PLoS One. 2020','실험, 18명','32813742'],
+faul:['Faulkner SH, Jobling P. The effect of upper-body positioning on the aerodynamic-physiological economy of time-trial cycling. Int J Sports Physiol Perform. 2021','실험, 11명','33120359'],
+oliv:['Oliveira FC, et al. Tackling the top musculoskeletal challenges of cyclists: insights from bike fit services. J Bodyw Mov Ther. 2025','관찰, 1,505명','40325718'],
+bini23:['Bini RR, Hunter JR. Pain and body position on the bicycle in competitive and recreational road cyclists. Sports Biomech. 2023','비교 연구, 71명','34142644'],
+slane:['Slane J, et al. The influence of glove and hand position on pressure over the ulnar nerve during cycling. Clin Biomech. 2011','실험, 36명','21458120'],
+muy11:['Muyor JM, et al. Influence of hamstring muscles extensibility on spinal curvatures and pelvic tilt in highly trained cyclists. J Hum Kinet. 2011','측정, 96명','23486997'],
+hol23:['Holliday W, et al. Cycling: joint kinematics and muscle activity during differing intensities. Sports Biomech. 2023','실험, 17명','31475880'],
+viau:['Viau A, et al. Impact of physiotherapy-led bike fitting on the evolution of knee pain in recreational cyclists. Physiother Theory Pract. 2025','대조군 없는 추적, 76명','39982032']};
 const KS=['잘 맞아요','살펴보세요','조정 권장','참고'];
 const findings=m=>{const o=[],kf=180-m.knee,ef=180-m.elbow,t=m.trunk,hood=st.grip==='hood';
  o.push({n:'안장 높이와 무릎',v:`${round(kf)}° 굽힘`,b:[kf,15,60,30,43],k:kf>=30&&kf<=43?0:kf<25||kf>50?2:1,
-  t:kf<30?'다리를 가장 폈을 때 무릎이 권장보다 더 펴져요. 숙련 라이더 실험에서 안장을 평소보다 2% 올렸을 때 2% 내렸을 때보다 효율이 낮았습니다(19.9%, 20.4%). 안장을 조금씩 내려보세요.':kf>43?'다리를 가장 폈을 때도 무릎이 권장보다 많이 굽어 있어요. 안장이 낮을수록 무릎 앞쪽(슬개대퇴) 압박력이 커지는 경향이 보고됐습니다. 안장을 조금씩 올려보세요.':'페달링 중에 잰 권장 범위 30~43° 안이에요. 안장 높이는 2%만 바뀌어도 효율과 다리 각도가 달라지니, 이 값을 적어 두고 유지하세요.',e:'고강도 30~40°, 저강도 33~43°',r:['swart',kf<=43&&kf>=30?'ferrer':kf<30?'ferrer':'bini11']});
+  t:kf<30?'다리를 가장 폈을 때 무릎이 권장보다 더 펴져요. 숙련 라이더 실험에서 안장을 평소보다 2% 올렸을 때 2% 내렸을 때보다 효율이 낮았습니다(19.9%, 20.4%). 안장을 조금씩 내려보세요.':kf>43?'다리를 가장 폈을 때도 무릎이 권장보다 많이 굽어 있어요. 안장이 낮을수록 무릎 앞쪽(슬개대퇴) 압박력이 커지는 경향이 보고됐고, 2026년 연구에서도 안장이 낮을수록 다리 근육과 관절의 부담이 컸습니다. 안장을 조금씩 올려보세요.':'페달링 중에 잰 권장 범위 30~43° 안이에요. 41편을 모은 고찰에서는 다리 길이의 4%보다 작은 변화는 다리 부담과 효율에 미치는 영향이 작았어요. 몇 mm에 매달리기보다 이 근처에서 가장 편한 높이를 찾으세요.',e:'고강도 30~40°, 저강도 33~43°',r:kf>43?['swart','bini11','bing']:kf<30?['swart','ferrer']:['swart','bini22']});
  o.push({n:'상체 기울기',v:`${round(t)}°`,b:[t,10,75,30,55],k:t<30?1:t>55?1:0,
   t:t<30?'빠른 로드 자세보다도 낮아요. 상체 0~24° 실험에서는 낮출수록 최대 파워가 떨어졌습니다. 같은 연구팀의 모델에서는 시속 46km를 넘어야 공기저항 이득이 파워 손실보다 컸어요. 오래 탈 때는 핸들을 조금 올리는 편이 낫습니다.':t<=45?'빠르게 타는 로드 라이더에게 권하는 30~45° 안이에요. 더 낮추면 공기저항은 줄지만 낼 수 있는 파워도 함께 줄어드는 맞교환이 생깁니다.':t<=55?'편하게 오래 타는 라이더에게 권하는 45~55° 안이에요. 속도를 더 원하면 스페이서를 하나씩 빼며 적응해 보세요.':'권장 범위보다 서 있는 자세예요. 편하지만 바람을 많이 받습니다. 불편이 없다면 틀린 자세는 아니에요.',e:'기준 범위는 피터 경험에 근거한 권고',r:['holl','fin15',...(t<30?['fin14']:[])]});
  const fx=m.flex;o.push({n:'허리와 골반',v:`허리 굽음 ${round(fx)}°`,b:[fx,-20,60,0,30],k:fx>36?2:fx>30||fx<0?1:0,
-  t:(fx>30?'골반이 서 있고 허리가 많이 굽었어요. 허리 통증이 있는 라이더들은 통증이 없는 라이더보다 아래 허리를 더 굽히고 탔고, 2시간 동안 통증도 늘었습니다. 골반을 앞으로 굴리거나 핸들을 올려보세요.':fx<0?'골반을 많이 굴려 허리가 뒤로 꺾이는 모양이에요. 이 자세가 버겁다면 골반을 조금 덜 굴려보세요.':'허리가 과하게 말리지 않았어요. 아래 허리를 많이 굽히는 자세가 허리 통증과 관련 있다는 연구가 있으니, 지친 뒤에도 이 골반 각도를 유지하는 것이 중요합니다.')+` 지금 골반은 ${pelT(st.pel)}${st.pel?' 굴린 상태':''}입니다.`,e:'논문은 방향만 알려주고, 0~30° 범위는 앱의 추정값',r:['hoof','streis']});
+  t:(fx>30?'골반이 서 있고 허리가 많이 굽었어요. 허리 통증이 있는 라이더들은 통증이 없는 라이더보다 아래 허리를 더 굽히고 탔고, 2시간 동안 통증도 늘었습니다. 골반을 앞으로 굴리거나 핸들을 올려보세요.':fx<0?'골반을 많이 굴려 허리가 뒤로 꺾이는 모양이에요. 이 자세가 버겁다면 골반을 조금 덜 굴려보세요.':'허리가 과하게 말리지 않았어요. 아래 허리를 많이 굽히는 자세가 허리 통증과 관련 있다는 연구가 있으니, 지친 뒤에도 이 골반 각도를 유지하는 것이 중요합니다.')+` 다만 71명을 비교한 연구에서는 통증이 있는 사람과 없는 사람의 자세 차이가 뚜렷하지 않았으니, 각도보다 몸의 느낌을 먼저 믿으세요. 지금 골반은 ${pelT(st.pel)}${st.pel?' 굴린 상태':''}입니다.`,e:'논문은 방향만 알려주고, 0~30° 범위는 앱의 추정값',r:['hoof','streis','bini23']});
  o.push({n:'안장과 핸들 낙차',v:`${round(m.drop)}mm`,k:m.drop>120?1:3,
-  t:m.drop>120?'낙차가 큰 편이에요. 핸들이 낮고 멀수록 골반이 앞으로 기울고 허리도 더 굽는 것으로 측정됐습니다. 햄스트링이 뻣뻣하면 낙차부터 줄이세요.':'라이더가 스스로 고른 낙차는 햄스트링 유연성과 관련이 있었습니다. 더 낮추고 싶다면 스페이서보다 햄스트링 스트레칭이 먼저예요.',e:'검증된 범위는 없고, 작은 라이더 25~50mm, 큰 라이더 100mm라는 경험 권고만 있음',r:['holl','muyor']});
+  t:m.drop>120?'낙차가 큰 편이에요. 핸들이 낮고 멀수록 골반이 앞으로 기울고 허리도 더 굽는 것으로 측정됐습니다. 햄스트링이 뻣뻣하면 낙차부터 줄이세요.':'라이더가 스스로 고른 낙차는 햄스트링 유연성과 관련이 있었습니다. 다만 숙련 라이더 96명을 잰 연구에서는 자전거 위의 등과 골반 각도가 유연성에 따라 다르지 않았어요. 유연성만 믿고 한 번에 낮추지 말고 5mm씩 내리며 확인하세요.',e:'검증된 범위는 없고, 작은 라이더 25~50mm, 큰 라이더 100mm라는 경험 권고만 있음',r:m.drop>120?['holl','muyor']:['holl','muy11']});
  o.push({n:'안장 앞뒤와 무릎',v:`${sg(m.kops,0)}mm`,b:[m.kops,-70,70,-20,20],k:abs(m.kops)<=20?0:1,
-  t:(m.kops>20?'3시 방향에서 무릎이 페달축보다 많이 앞에 있어요. ':m.kops<-20?'3시 방향에서 무릎이 페달축보다 많이 뒤에 있어요. ':'3시 방향에서 무릎이 페달축 가까이에 있어요. ')+'이 기준(KOPS)은 널리 쓰이지만 과학적으로 검증되지는 않았습니다. 안장을 앞뒤로 옮겨도 무릎 압박력은 1~4%만 달라졌고, 뒤로 옮기면 정강뼈를 앞뒤로 미는 힘은 평소보다 19% 커졌어요. 무릎이 편한 쪽을 우선하세요.',e:'±20mm는 앱의 참고 범위',r:['bini13','holl']});
- o.push({n:'크랭크와 고관절',v:`${st.crank}mm`,k:m.hip<50?1:0,
-  t:(m.hip<50?`페달이 맨 위일 때 고관절이 ${round(m.hip)}°까지 접혀요. 크랭크가 짧을수록 고관절과 무릎의 움직임이 줄어드니 한 단계 짧은 크랭크를 시도할 만합니다. `:`페달이 맨 위일 때 고관절은 ${round(m.hip)}°로 여유가 있어요. `)+'최대 파워는 145mm와 170mm에서 비슷하게 높았고, 170mm는 대부분의 성인에게 큰 손해가 없다고 결론 냈습니다. 파워보다 편한 고관절을 기준으로 골라도 됩니다.',e:'고관절 50°는 앱의 참고 기준',r:['martin','barratt']});
- o.push({n:'팔꿈치와 핸들 거리',v:`${round(ef)}° 굽힘`,b:hood?[ef,0,60,11,27]:null,k:!hood?3:ef>=11&&ef<=27?0:1,
+  t:(m.kops>20?'3시 방향에서 무릎이 페달축보다 많이 앞에 있어요. ':m.kops<-20?'3시 방향에서 무릎이 페달축보다 많이 뒤에 있어요. ':'3시 방향에서 무릎이 페달축 가까이에 있어요. ')+'이 기준(KOPS)은 널리 쓰이지만 과학적으로 검증되지는 않았습니다. 안장을 앞뒤로 옮겨도 무릎 압박력은 1~4%만 달라졌고, 뒤로 옮기면 정강뼈를 앞뒤로 미는 힘은 평소보다 19% 커졌어요. '+(st.fore<0||m.kops<-20?'동호인 34명 실험에서는 안장을 평소보다 뒤로 뺐을 때 편안함이 떨어졌으니, 더 뒤로 빼는 것은 조심하세요.':'동호인 34명 실험에서 안장을 앞으로 옮긴 자세는 평소만큼 편했고, 뒤로 뺀 자세는 덜 편했어요.')+' 무릎이 편한 쪽을 우선하세요.',e:'±20mm는 앱의 참고 범위',r:['bini13','enc','men','holl']});
+ const C=st.crank;o.push({n:'크랭크 길이',v:`${C}mm`,k:m.hip<50||C>=175?1:0,
+  t:(m.hip<50?`페달이 맨 위일 때 고관절이 ${round(m.hip)}°까지 접혀요. ${C>160?'한 단계 짧은 크랭크를 시도할 만합니다. ':'크랭크는 이미 짧으니 핸들을 올리는 쪽이 낫습니다. '}`:`페달이 맨 위일 때 고관절은 ${round(m.hip)}°, 무릎은 ${round(m.kneeTop)}°로 여유가 있어요. `)+(C>=175?'동호인 28명 실험에서 175mm는 165mm, 170mm보다 같은 강도에서 더 힘들게 느껴졌고, 스프린트 파워와 효율은 차이가 없었습니다. 길다고 얻는 이득이 보이지 않았어요.':C<=165?'165mm는 170mm와 비교해 스프린트 파워, 효율, 힘든 정도가 모두 비슷했습니다. 5~10mm 짧은 크랭크는 무릎과 고관절을 덜 접게 하고 골반을 앞으로 굴리기 쉽게 했어요. 숙이는 자세를 노린다면 유리한 선택입니다. 초보 14명은 145mm에서 175mm보다 더 경제적으로 탔어요.':'5mm 길거나 짧은 크랭크로 바꿔도 효율은 20.1~20.4%로 거의 같았고, 길어지면 무릎과 고관절이 1.8~3.4° 더 접혔습니다. 두 길이를 두고 고민한다면 짧은 쪽이 권고돼요. 최대 파워도 145mm와 170mm에서 비슷하게 높았습니다.'),e:'고관절 50°는 앱의 참고 기준',r:C>=175?['li25','fer17']:C<=165?['li25','reyn','burr']:['fer17','reyn','martin']});
+ const bs=bestStem(st),sd=st.stem-bs,lo=lvOn();o.push({n:'스템 길이',v:`${st.stem}mm`,b:[st.stem,70,140,max(70,bs-10),min(140,bs+10)],k:abs(sd)<=10?0:lo?3:abs(sd)<30?1:2,
+  t:stemSay(st)+(abs(sd)<=10?' 10mm 안쪽 차이는 취향과 손의 편안함으로 정해도 됩니다.':lo?` ${LEVEL[lo][0]}용 추천에 맞춰 일부러 ${sd>0?'길게':'짧게'} 잡은 값이에요. ${sd>0?'팔을 멀리 뻗는 만큼 어깨와 목이 빨리 지칠 수 있습니다.':'익숙해지면 10mm씩 늘려볼 수 있습니다.'}`:sd>0?' 팔을 멀리 뻗게 되어 어깨가 더 열리고, 핸들이 멀수록 골반이 앞으로 기울고 허리도 더 굽는 것으로 측정됐습니다. 10mm씩 줄여보세요.':' 상체가 더 서고 팔 공간이 좁아집니다. 답답하면 10mm씩 늘려보세요.')+' 스템이 길면 조향이 묵직하고 짧으면 민감하게 느껴질 수 있어요.',e:'내 몸 기준값과 조향 느낌은 앱의 추정이고, 스템 길이만 따로 본 좋은 연구는 찾지 못함',r:['muyor','husb']});
+ o.push({n:'공기저항과 파워',v:`${GRIP[st.grip][0]}, 상체 ${round(t)}°`,k:3,
+  t:(st.grip==='hood'?'후드를 잡은 자세예요. 빨리 달려야 할 때는 드롭을 잡는 것부터 해보세요. ':'낮게 잡은 자세예요. ')+'18명 실험에서 핸들 윗부분을 잡다가 드롭으로 옮겨도 관절별 파워에는 뚜렷한 차이가 없었고, 고관절은 더 접혔습니다. 타임트라이얼 자세에서는 상체를 12°까지 낮추면 역치 파워가 평균 16W 줄었지만 공기저항까지 따지면 가장 효율적이었어요. 짧고 빠른 구간은 낮게, 긴 라이딩은 편하게가 근거에 가깝습니다.',e:'12° 실험은 에어로바를 쓴 타임트라이얼 자세',r:['skov','faul']});
+ o.push({n:'세게 탈 때 자세',v:`팔꿈치 약 ${round(ef*1.39)}° 굽힘`,k:3,
+  t:`숙련 라이더 17명은 강도를 최대 심박의 60%에서 90%로 올리자 팔꿈치를 39%, 허리와 등을 7% 더 굽혔습니다. 같은 비율이면 지금 자세의 허리 굽음은 ${round(max(0,fx)*1.07)}° 정도가 돼요. `+(fx<=30&&fx*1.07>30?'편하게 탈 때는 괜찮아도 세게 타면 허리가 권장보다 말릴 수 있습니다.':'피팅을 확인할 때는 천천히 탈 때와 세게 탈 때를 모두 보세요.'),e:'연구의 평균 변화율을 지금 자세에 곱한 어림값',r:['hol23']});
+ o.push({n:'팔꿈치 여유',v:`${round(ef)}° 굽힘`,b:hood?[ef,0,60,11,27]:null,k:!hood?3:ef>=11&&ef<=27?0:1,
   t:!hood?`${GRIP[st.grip][0]} 자세라 후드를 기준으로 잰 연구와 바로 비교하기 어려워요. 후드로 바꾸면 비교 결과가 나옵니다.`:ef<11?'팔이 거의 펴져 있어요. 숙련 라이더 50명은 평균 19°(±8°) 굽히고 탔습니다. 스템을 줄이거나 골반을 앞으로 굴려 팔에 여유를 주세요.':ef>27?'숙련 라이더 평균인 19°(±8°)보다 많이 굽혔어요. 핸들이 가까울 수 있으니 스템 길이를 살펴보세요.':'숙련 라이더 50명이 스스로 고른 19°(±8°)와 비슷해요. 팔이 충격을 받아줄 여유가 있습니다.',e:'권장값이 아니라 숙련 라이더의 평균',r:['holl']});
  return o};
+// 리포트의 비교표와 순서
+const cmp=(el,cols,cur,rows)=>{$(el).innerHTML=rows.map(([n,f],i)=>`<tr>${i?`<th scope="row">${n}</th>`:`<th>${n}</th>`}${cols.map(c=>`<${i?'td':'th'} class="${c.id===cur?'on':''}">${f(c)}</${i?'td':'th'}>`).join('')}</tr>`).join('')};
+const planOf=m=>tipsOf(m).map(x=>{const a={...st,...x[1]},b=measure(a),q=[['knee','무릎 폄'],['trunk','상체'],['shoulder','어깨'],['hip','고관절'],['flex','허리 굽음']].filter(z=>abs(b[z[0]]-m[z[0]])>=.3).sort((y,z)=>abs(b[z[0]]-m[z[0]])-abs(b[y[0]]-m[y[0]])).slice(0,3).map(z=>`${z[1]} ${m[z[0]].toFixed(1)}° → ${b[z[0]].toFixed(1)}°`);return[x[2],x[0],q.join(', ')]});
+const extra=m=>{const p=planOf(m);
+ $('plan').innerHTML=(p.length?p.map(x=>`<li><b>${x[0]}</b><small>${x[1]}${x[2]?` 예상 변화: ${x[2]}.`:''}</small></li>`).join('')+'<li><b>한 번에 하나만 바꾸고 두세 번 타보기</b><small>여러 곳을 함께 바꾸면 무엇이 효과였는지 알 수 없어요. 바꾸기 전 값을 꼭 적어두세요.</small></li>':'<li><b>지금 값을 적어두고 그대로 타보기</b><small>크게 손댈 곳이 없어요. 두세 번 타본 뒤 불편한 곳이 있을 때만 하나씩 바꾸세요.</small></li>');
+ const lo=max(70,min(100,st.stem-20)),S=[0,10,20,30,40].map(d=>{const s={...st,stem:lo+d};return{id:lo+d,m:measure(s)}}),i=S.findIndex(c=>c.id===st.stem),n=S[i+1]||S[i-1],df=k=>abs(n.m[k]-S[i].m[k]).toFixed(1);
+ $('stL').textContent=`${stemSay(st)} 지금 자세에서 스템 10mm는 상체 ${df('trunk')}°, 어깨 ${df('shoulder')}°, 손까지 거리 ${df('reach')}mm를 바꿉니다. 상체 각도보다 팔을 뻗는 정도가 더 크게 달라져요.`;
+ cmp('stT',S,st.stem,[['스템 (mm)',c=>c.id],['내 몸 기준과 차이',c=>sg(c.id-bestStem(st),0)],['손까지 거리',c=>round(c.m.reach)],['상체',c=>c.m.trunk.toFixed(1)+'°'],['어깨',c=>c.m.shoulder.toFixed(1)+'°'],['팔꿈치 굽힘',c=>(180-c.m.elbow).toFixed(1)+'°'],['고관절 최소',c=>c.m.hip.toFixed(1)+'°']]);
+ const L=[160,162.5,165,167.5,170,172.5,175],z=max(0,min(2,L.indexOf(st.crank)-2)),K=L.slice(z,z+5).map(v=>{const s={...st,crank:v},q=v===st.crank?st.post:postKeep(s,m.knee);return{id:v,d:q-st.post,m:measure({...s,post:q})}});
+ $('crL').textContent=`안장을 표의 값만큼 함께 옮겨 무릎 폄을 지금과 같게 맞춘 결과예요. ${crankSay(st)} 페달 속도를 같게 유지하려면 크랭크가 짧을수록 더 빨리 돌리면 됩니다.`;
+ cmp('crT',K,st.crank,[['크랭크 (mm)',c=>c.id],['안장 높이 (mm)',c=>c.d?sg(c.d,0):'그대로'],['무릎 최대 굽힘',c=>c.m.kneeTop.toFixed(1)+'°'],['고관절 최소',c=>c.m.hip.toFixed(1)+'°'],['상체',c=>c.m.trunk.toFixed(1)+'°'],['같은 페달 속도 (rpm)',c=>round(st.rpm*st.crank/c.id)]]);
+ const kf=180-m.knee,hi=spTot(st)<=25,sh=st.stem>=80,up=hi&&sh?'5mm 스페이서를 하나 넣거나 스템을 10mm 줄여':hi?'5mm 스페이서를 하나 넣어':sh?'스템을 10mm 줄여':'손을 핸들 윗부분에 두어';
+ $('sig').innerHTML=[['허리 통증','29.1%',(m.flex>26?`허리 굽음이 ${round(m.flex)}°로 큰 편이라 골반을 앞으로 굴리는 것부터 해보세요. `:`${up} 상체를 조금 세워보세요. `)+'피팅 전후를 본 연구 3편은 모두 허리 불편이 줄었다고 보고했습니다.',['barr']],
+ ['손 저림','21.5%',`${st.grip==='drop'?'드롭은 손바닥 새끼손가락 쪽 압력이 가장 큰 자세라 후드로 자주 바꿔 잡으세요. ':'손 위치를 자주 바꿔 잡으세요. '}패드가 있는 장갑은 그 압력을 10~28% 낮췄습니다.`,['slane']],
+ ['무릎 통증','19.5%',(kf>38?`무릎이 ${round(kf)}° 굽어 있으니 앞무릎이 아프면 안장을 3~5mm 올려보세요. `:kf<33?`무릎이 ${round(kf)}°만 굽어 있으니 오금이 당기면 안장을 3~5mm 내려보세요. `:'안장 높이는 무난하니 갑자기 늘린 거리나 무거운 기어부터 돌아보세요. ')+(st.crank>165?'크랭크를 줄이는 것도 무릎을 덜 접게 해줘요. ':'')+'피팅, 교육, 운동을 함께 받은 76명은 12주 뒤 가장 심한 통증이 10점 중 2.5점 줄었습니다.',['viau','reyn']],
+ ['목 통증','14%',`${up} 고개를 덜 들게 해보세요. 이 조언은 논문이 아닌 앱의 판단이에요.`,[]],
+ ['발 저림','11.5%','신발 조임과 클릿 위치를 먼저 보세요. 이 앱은 두 가지를 계산하지 않습니다.',[]]].map(([a,b,t,r])=>`<div class="sg"><b>${a}<span>불편의 ${b}</span></b><p>${t}${r.length?` <small>근거: ${r.map(cite).join(', ')}</small>`:''}</p></div>`).join('')};
+const cite=r=>{const n=REF[r][0];return`<a href="https://pubmed.ncbi.nlm.nih.gov/${REF[r][2]}/" target="_blank" rel="noopener">${/^(Van|Dias) /.test(n)?n.split(' ').slice(0,2).join(' '):n.split(' ')[0]} ${n.match(/\d{4}$/)[0]}</a>`};
 const sheetOf=m=>[['모델',`${NM(st.model)} ${st.size}`],['안장 높이',`${round(m.sh)}mm`],['싯포스트 노출',`${st.post}mm`],['안장 앞뒤',foreT(st.fore)],['스템',`${st.stem}mm`],['스페이서',`${spTot(st)}mm`],['크랭크',`${st.crank}mm`],['골반',pelT(st.pel)]];
-const report=()=>{P=pose(st);M=measure(st);const F=findings(M),j=F.filter(f=>f.k<3),ok=j.filter(f=>!f.k).length,w=[...j].sort((a,b)=>b.k-a.k)[0],ids=[...new Set(F.flatMap(f=>f.r))];
+const report=()=>{P=pose(st);M=measure(st);const F=findings(M),j=F.filter(f=>f.k<3),ok=j.filter(f=>!f.k).length,w=[...j].sort((a,b)=>b.k-a.k)[0],ids=[...new Set([...F.flatMap(f=>f.r),'barr','slane','viau','reyn','oliv','husb','scoz'])];extra(M);
  $('rT').textContent=ok===j.length?'균형이 잘 잡힌 피팅이에요.':w.k===2?`${w.n}부터 손봐주세요.`:'거의 다 왔어요.';
  $('rS').textContent=`비교한 ${j.length}개 항목 중 ${ok}개가 기준 안에 있습니다. ${ok<j.length?`먼저 볼 곳은 ${j.filter(f=>f.k).sort((a,b)=>b.k-a.k).map(f=>f.n).join(', ')}입니다. `:''}공격성은 ${M.agg}점, ${LV.find(l=>M.agg<l[0])[1]} 자세예요.`;
  $('sheet').innerHTML=sheetOf(M).map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
  const x=(v,b)=>max(0,min(100,(v-b[1])/(b[2]-b[1])*100));
- $('finds').innerHTML=F.map(f=>`<article class="card f ${f.k===2?'bad':''}"><header><h2>${f.n}</h2><em class="k${f.k}">${KS[f.k]}</em></header><b>${f.v}</b>${f.b?`<div class="bar"><u style="left:${x(f.b[3],f.b)}%;width:${x(f.b[4],f.b)-x(f.b[3],f.b)}%"></u><s style="left:${x(f.b[0],f.b)}%"></s></div>`:''}<p>${f.t}</p><small>${f.e}. 근거: ${f.r.map(r=>`<a href="https://pubmed.ncbi.nlm.nih.gov/${REF[r][2]}/" target="_blank" rel="noopener">${REF[r][0].split(/[ ,]/)[0]==='Van'?'Van Hoof':REF[r][0].split(' ')[0]} ${REF[r][0].match(/\d{4}$/)[0]}</a>`).join(', ')}</small></article>`).join('');
+ $('finds').innerHTML=F.map(f=>`<article class="card f ${f.k===2?'bad':''}"><header><h2>${f.n}</h2><em class="k${f.k}">${KS[f.k]}</em></header><b>${f.v}</b>${f.b?`<div class="bar"><u style="left:${x(f.b[3],f.b)}%;width:${x(f.b[4],f.b)-x(f.b[3],f.b)}%"></u><s style="left:${x(f.b[0],f.b)}%"></s></div>`:''}<p>${f.t}</p><small>${f.e}. 근거: ${f.r.map(cite).join(', ')}</small></article>`).join('');
  $('refs').innerHTML=ids.map(r=>`<li>${REF[r][0]} (${REF[r][1]}) <a href="https://pubmed.ncbi.nlm.nih.gov/${REF[r][2]}/" target="_blank" rel="noopener">PubMed</a></li>`).join('');
  $('rCopy').textContent='결과 복사';phase=PI/2;scene($('rc'),16,20,false);return F};
 $('done').onclick=()=>{st.rep=true;save();show();scrollTo(0,0);$('rT').focus({preventScroll:true})};
 $('rBack').onclick=()=>{st.rep=false;show();scrollTo(0,0)};
 $('rHome').onclick=()=>{st.rep=false;$('edit').onclick()};
-$('rCopy').onclick=async()=>{const F=findings(M),s=['Cervelo fitter 결과',...sheetOf(M).map(x=>x.join(': ')),'',...F.map(f=>`${f.n}: ${f.v} (${KS[f.k]})`)].join('\n');try{await navigator.clipboard.writeText(s);$('rCopy').textContent='복사했어요'}catch{$('rCopy').textContent='복사하지 못했어요'}};
+$('rCopy').onclick=async()=>{const F=findings(M),s=['Cervelo fitter 결과',...sheetOf(M).map(x=>x.join(': ')),'',...F.map(f=>`${f.n}: ${f.v} (${KS[f.k]})`),'',stemSay(st),...planOf(M).map((x,i)=>`${i+1}. ${x[0]}`)].join('\n');try{await navigator.clipboard.writeText(s);$('rCopy').textContent='복사했어요'}catch{$('rCopy').textContent='복사하지 못했어요'}};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({st}));
 hot?.ready?hot.ready(start):start(hot?.data??{});
-window.__fit={findings,cam,paint,measure,defaults,DEF,get st(){return st}};
+window.__fit={findings,bestStem,change,planOf,cam,paint,measure,defaults,DEF,get st(){return st}};
 }
 </script>
 </body></html>
